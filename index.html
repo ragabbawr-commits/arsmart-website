@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="i18n.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -347,6 +348,27 @@ button{font:inherit}
 .lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px}
 .lb figcaption{color:#eee;text-align:center}
 .lb .icon-btn{position:absolute}
+.lang-btn{font:700 13px/1 "Readex Pro",system-ui,sans-serif;letter-spacing:.02em;color:var(--gold,#E2B65A)}
+/* ===== English (LTR) ===== */
+html.en body{font-family:"Readex Pro",system-ui,sans-serif}
+html.en .badge{left:auto;right:-6px}
+html.en .card .tag{right:auto;left:6px}
+html.en .card .model{text-align:left}
+html.en .card .row .add{border-right:0;border-left:1px solid rgba(17,17,17,.25)}
+html.en .spec th,html.en .spec td{text-align:left}
+html.en .off-items b{right:auto;left:6px}
+html.en .steps .n{left:auto;right:12px}
+html.en .work{text-align:left}
+html.en .lb-x{left:auto;right:12px}
+html.en .lb-n{left:auto;right:12px}
+html.en .lb-p{right:auto;left:12px}
+html.en .fab{left:auto;right:16px}
+html.en .bnav .cnt{right:auto;left:calc(50% - 20px)}
+html.en .menu{border-left:1px solid var(--line)}
+@keyframes mqen{to{transform:translateX(-50%)}}
+html.en .mq .mq-track{animation-name:mqen}
+@media (min-width:900px){html.en .hlux .hin{padding-left:16px;padding-right:calc(7% + 360px)}html.en .lux .hvid{left:auto;right:7%}html.en .lux .emb{left:80%}}
+
 .lb-x{top:12px;left:12px}.lb-n{left:12px;top:50%;font-size:1.6rem}.lb-p{right:12px;top:50%;font-size:1.6rem}
 .toplinks{display:none;gap:4px}
 .toplinks a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:.92rem}
@@ -405,7 +427,7 @@ footer .areas{line-height:1.9}
 .sheet textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.95rem;resize:vertical}
 .sheet .bad{border-color:#e0482f!important}
 .cerr{margin:0;color:#ff8a8a;font-size:.88rem}.chint{margin:0;color:var(--muted);font-size:.8rem;text-align:center}
-.ci .rm{background:none;border:0;color:var(--muted);font-size:.78rem;padding:2px 0;cursor:pointer;text-decoration:underline}
+.ci .rm{margin-inline-start:8px;background:none;border:0;color:var(--muted);font-size:.78rem;padding:2px 0;cursor:pointer;text-decoration:underline}
 .ctoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:45;background:var(--surface2);color:var(--ink);border:1px solid rgba(212,166,63,.5);border-radius:14px;padding:10px 12px 10px 14px;display:flex;gap:12px;align-items:center;font-size:.9rem;box-shadow:0 12px 30px -10px rgba(0,0,0,.7);transition:.25s;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .ctoast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .ctoast button{background:var(--gold);color:#111;border:0;border-radius:10px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -426,6 +448,7 @@ footer .areas{line-height:1.9}
     <a class="brand" href="#home" aria-label="AR SMART الرئيسية"><img src="img/logo-192.png?v=2" alt="" width="40" height="40"><b class="bname">AR<em> SMART</em></b></a>
     <nav class="toplinks" aria-label="روابط سريعة"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#categories">المتجر</a><a href="#brands">الماركات</a><a href="#about">مين إحنا</a><a href="#contact">اتصل بنا</a></nav>
     <div class="top-acts">
+      <button class="icon-btn lang-btn" id="langBtn" type="button" data-noi18n onclick="setLang(EN?'ar':'en')" aria-label="English" lang="en">EN</button>
       <a class="icon-btn" href="#search" aria-label="بحث في المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
       <button class="icon-btn" id="cartBtn" type="button" aria-label="سلة الطلب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="cartCount" hidden>0</span></button>
       <button class="icon-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -472,8 +495,9 @@ footer .areas{line-height:1.9}
   </div>
 </div>
 
-<script src="catalog.js?v=28"></script>
+<script src="catalog.js?v=29"></script>
 <script>
+(function(){const b=document.getElementById("langBtn");if(b&&window.EN){b.textContent="عربي";b.setAttribute("aria-label","اللغة العربية");b.setAttribute("lang","ar");const n=document.getElementById("lbN"),p=document.getElementById("lbP");if(n&&p){n.textContent="›";p.textContent="‹"}}})();
 const WA="201144772044";
 const PRODUCTS=[
  {id:"hk-1323",img:"img/p/hk-1323.jpg?v=1",cat:"cam",a:"dome",b:"Hikvision",n:"كاميرا IP دوم 2 ميجا بإضاءة هجينة",m:"DS-2CD1323G2-LIUF (2.8mm)",s:["2MP","إضاءة هجينة ذكية","مايك مدمج","PoE"],p:2485},
@@ -699,10 +723,10 @@ function card(p){
 }
 const grid=list=>list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty"><p>المنتجات دي بنوفّرها حسب الطلب. ابعتلنا اللي محتاجه على الواتساب ونرد عليك بالسعر والتوفّر.</p><a class="btn wa" href="${wa("السلام عليكم، عايز أسأل عن منتجات")}" target="_blank" rel="noopener">اسأل على الواتساب</a></div>`;
 const catTiles=()=>`<div class="cats">${CATS.map(c=>{const n=inCat(c).length;return `<a class="cat" href="#c-${c.id}"><span class="ic">${ico(c.ic)}</span><b>${c.name}</b><small>${n?n+" منتج":"حسب الطلب"}</small></a>`}).join("")}</div>`;
-const bItem=(b,cur,dup)=>`<a href="#b-${b.id}" style="--c:${b.c};--bgc:${b.bg}"${b===cur?' aria-current="page"':""}${dup?' aria-hidden="true" tabindex="-1" class="dup"':""}>${b.logo?`<img src="${b.logo}" alt="${b.en}" loading="lazy">`:`<b${b.en.length>10?' class="long"':""}>${b.en}</b>`}<small>${b.ar}</small></a>`;
+const bItem=(b,cur,dup)=>`<a href="#b-${b.id}" style="--c:${b.c};--bgc:${b.bg}"${b===cur?' aria-current="page"':""}${dup?' aria-hidden="true" tabindex="-1" class="dup"':""}>${b.logo?`<img src="${b.logo}" alt="${b.en}" loading="lazy">`:`<b${b.en.length>10?' class="long"':""}>${b.en}</b>`}${EN?"":`<small>${b.ar}</small>`}</a>`;
 const brandStrip=(cur,all)=>`<div class="brands${all?" wrapall":""}">${BRANDS_LIVE().map(b=>bItem(b,cur)).join("")}</div>`;
 const BRANDS_LIVE=()=>BRANDS.filter(b=>inBrand(b).length);
-const brandGrid=()=>`<div class="bgrid">${[...BRANDS_LIVE().filter(b=>b.logo),...BRANDS_LIVE().filter(b=>!b.logo)].map(b=>`<a href="#b-${b.id}" style="--c:${b.c}">${b.logo?`<img src="${b.logo}" alt="${b.en}" loading="lazy">`:`<b>${b.en}</b>`}<small>${b.ar}</small></a>`).join("")}</div>`;
+const brandGrid=()=>`<div class="bgrid">${[...BRANDS_LIVE().filter(b=>b.logo),...BRANDS_LIVE().filter(b=>!b.logo)].map(b=>`<a href="#b-${b.id}" style="--c:${b.c}">${b.logo?`<img src="${b.logo}" alt="${b.en}" loading="lazy">`:`<b>${b.en}</b>`}${EN?"":`<small>${b.ar}</small>`}</a>`).join("")}</div>`;
 const brandMarquee=()=>`<div class="mq" role="region" aria-label="الماركات"><div class="brands mq-track">${BRANDS_LIVE().map(b=>bItem(b)).join("")}${BRANDS_LIVE().map(b=>bItem(b,null,1)).join("")}</div></div>`;
 /* معرض الأعمال: ضيف صورة في img/w/ وسطر هنا — k = نوع الشغل */
 const WK={cam:"كاميرات",lock:"كوالين ذكية",home:"سمارت هوم",int:"إنتركم",acc:"أكسيس كنترول",net:"شبكات وراكات",sound:"ساوند وسنترالات",gate:"بوابات",elec:"لوحات كهرباء"};
@@ -842,7 +866,7 @@ function viewHome(){
   <section class="sec"><div class="sec-h"><h2>الأكثر طلباً</h2></div>${grid(TOP.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean))}</section>
   <section class="sec" id="brandsec"><div class="sec-h"><h2>الماركات اللي بنتعامل معاها</h2><a href="#brands">كل الماركات ←</a></div>${brandGrid()}</section>
   <section class="sec" id="about"><div class="sec-h"><h2>مين إحنا</h2></div>
-   <div class="panel about"><p><b>AR SMART</b> بإدارة <b>م. رجب مفتاح <bdi dir="ltr" style="white-space:nowrap">(Eng. Ragab Moftah)</bdi></b>، تيم متخصص في <b>الأنظمة الأمنية والذكية المتكاملة والتركيبات</b>. بنورّد ونركّب ونبرمج أنظمة الأمان والتحكم الذكي للفيلات والشقق الفاخرة في الكمبوندات، والشركات والمحلات.</p>
+   <div class="panel about"><p><b>AR SMART</b> بإدارة <b>م. رجب مفتاح${EN?"":` <bdi dir="ltr" style="white-space:nowrap">(Eng. Ragab Moftah)</bdi>`}</b>، تيم متخصص في <b>الأنظمة الأمنية والذكية المتكاملة والتركيبات</b>. بنورّد ونركّب ونبرمج أنظمة الأمان والتحكم الذكي للفيلات والشقق الفاخرة في الكمبوندات، والشركات والمحلات.</p>
    <ul class="ticks"><li>بنعاين المكان مجاناً ونقترح الحل المناسب لميزانيتك</li><li>بنركّب ونبرمج ونسلّمك النظام شغال على موبايلك</li><li>ضمان 24 شهر، وعقود صيانة دورية حسب الموقع بعد المعاينة</li><li>شريك Ruijie / Reyee معتمد في الشبكات</li></ul>
    <div class="areas"><b>مناطق التغطية</b><div>${["الشروق","التجمع الخامس","العبور","بدر","مدينتي","سوديك إيست","سوديك فيليت","الشيخ زايد","الرحاب","القطامية","المقطم","مدينة نصر","العاصمة الإدارية","المركز الطبي العالمي"].map(a=>`<span>${a}</span>`).join("")}</div></div></div></section>
   ${stepsSec()}
@@ -1017,7 +1041,7 @@ function viewProduct(p){
   const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}`:""}`;
   const ask=`السلام عليكم، عايز أسأل عن:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}`;
   const rows=[["الماركة",p.b],["الموديل",`<span class="mono">${esc(p.m)}</span>`],...(p.c?[["الكود",`<span class="mono">${esc(p.c)}</span>`]]:[]),...(p.t&&TYPES[p.t]?[["النوع",TYPES[p.t]]]:[]),...(p.h||[]).map(([k,v])=>[k,esc(v)])];
-  const specs=(p.s||[]).length?`<ul class="feat" style="direction:rtl;text-align:right;padding:0 18px 0 0">${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const specs=(p.s||[]).length?`<ul class="feat"${EN?"":' style="direction:rtl;text-align:right;padding:0 18px 0 0"'}>${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   const det=(p.d||[]).length?`<section class="sec"><div class="sec-h"><h2>المواصفات التفصيلية</h2></div><ul class="feat">${p.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:"";
   const rel=PRODUCTS.filter(x=>x!==p&&LIVE(x)&&x.cat===p.cat&&(x.t||"")===(p.t||"")).slice(0,4);
   return `<div class="crumb"><a href="#home">الرئيسية</a> / ${c?`<a href="#c-${c.id}">${c.short||c.name}</a> / `:""}${esc(p.m)}</div>
@@ -1037,7 +1061,7 @@ function viewProduct(p){
 function viewBrand(b){
   const list=inBrand(b);
   return `<div class="crumb"><a href="#home">الرئيسية</a> / الماركات / ${b.en}</div>
-  <section class="sec"><div class="sec-h"><h2><span class="mono">${b.en}</span> · ${b.ar}</h2><span style="color:var(--muted);font-size:.85rem">${list.length} منتج</span></div>${list.length>8?searchBox():""}<div id="catBody">${brandBody(b)}</div></section>
+  <section class="sec"><div class="sec-h"><h2><span class="mono">${b.en}</span>${EN?"":" · "+b.ar}</h2><span style="color:var(--muted);font-size:.85rem">${list.length} منتج</span></div>${list.length>8?searchBox():""}<div id="catBody">${brandBody(b)}</div></section>
   <section class="sec"><div class="sec-h"><h2>ماركات تانية</h2></div>${brandStrip(b)}</section>`;
 }
 const searchBody=()=>{const l=query.length<2?[]:sortList(PRODUCTS.filter(matchQ));return query.length<2?`<p class="count">اكتب حرفين على الأقل من اسم المنتج أو الموديل أو الماركة أو الكود.</p>`:`<p class="count">${l.length} نتيجة</p>${pgrid(l)}`};
@@ -1089,7 +1113,7 @@ function route(){
   if(h!==lastHash){lastSub="";wfilt="all";wlim=8;filt="all";tfilt="all";ffilt="all";sortBy="def";query="";lim=PAGE;lastHash=h}
   if(h.startsWith("#c-")){const [hc,sub]=h.split("/");const c=CATS.find(x=>"#c-"+x.id===hc);if(c){if(sub&&TYPES[sub]&&h!==lastSub){tfilt=sub;lastSub=h}html=viewCat(c);title=(sub&&TYPES[sub]?TYPES[sub]:c.name)+" | AR SMART"}}
   else if(h.startsWith("#b-")){const b=BRANDS.find(x=>"#b-"+x.id===h);if(b){html=viewBrand(b);title=b.en+" | AR SMART"}}
-  else if(h.startsWith("#p-")){const p=PRODUCTS.find(x=>"#p-"+x.id===h);if(p){html=viewProduct(p);title=p.n+" "+p.m+" | AR SMART"}}
+  else if(h.startsWith("#p-")){const p=PRODUCTS.find(x=>"#p-"+x.id===h);if(p){html=viewProduct(p);title=T(p.n)+" "+p.m+" | AR SMART"}}
   else if(h==="#book"){html=viewBook();title="احجز معاينة | AR SMART"}
   else if(h==="#all"){html=viewAll();title="كل المنتجات | AR SMART"}
   else if(h==="#offers-all"){html=`<div class="crumb"><a href="#home">الرئيسية</a> / العروض</div>`+offersSec();title="العروض | AR SMART"}
@@ -1117,7 +1141,7 @@ let _ono="";const orderNo=()=>{if(!_ono){const d=new Date();_ono="AR-"+String(d.
 const phoneOk=v=>/^(\+?20|0)?1[0125]\d{8}$/.test(v.replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 let _tt;function cartToast(p){$("ctoastT").textContent="اتضاف للسلة ✓ ("+count()+" منتج)";const t=$("ctoast");t.classList.add("on");clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove("on"),2600)}
 function cartMsg(){
-  const lines=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id===id);return p?`- ${p.n} (${p.b} ${p.m}${p.c?` - كود ${p.c}`:""}) × ${cart[id]}${p.p?` — ${fmt(p.p*cart[id])} ج.م`:""}`:""}).filter(Boolean);
+  const lines=Object.keys(cart).map(id=>{const p=PRODUCTS.find(x=>x.id===id);return p?`- ${T(p.n)} (${p.b} ${p.m}${p.c?` - ${L("كود","Code")} ${p.c}`:""}) × ${cart[id]}${p.p?` — ${fmt(p.p*cart[id])} ${L("ج.م","EGP")}`:""}`:""}).filter(Boolean);
   const name=$("cName").value.trim();
   const tot=Object.keys(cart).reduce((s,id)=>{const p=PRODUCTS.find(x=>x.id===id);return s+(p&&p.p||0)*cart[id]},0), ph=$("cPhone").value.trim();
   const note=$("cNote").value.trim();
@@ -1172,7 +1196,7 @@ $("sendWa").addEventListener("click",e=>{
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gi]");if(!g)return;const m=$("pdMain");if(m)m.innerHTML=`<img src="${g.dataset.gi}" alt="">`;g.parentNode.querySelectorAll("[data-gi]").forEach(b=>b.setAttribute("aria-pressed",b===g))});
 let lbI=0;
 let LBL=null;
-function lbShow(i,list){if(list)LBL=list;else if(!$("lb").hidden&&LBL){}else LBL=WORKS;const L=LBL;if(!L.length)return;lbI=(i+L.length)%L.length;const w=L[lbI];$("lbImg").src=w.img;$("lbImg").alt=w.t;$("lbCap").textContent=(w.t||"")+(w.place?" · "+w.place:"")+(L.length>1?`  (${lbI+1}/${L.length})`:"");$("lb").hidden=false;document.body.style.overflow="hidden";$("lbX").focus()}
+function lbShow(i,list){if(list)LBL=list;else if(!$("lb").hidden&&LBL){}else LBL=WORKS;const L=LBL;if(!L.length)return;lbI=(i+L.length)%L.length;const w=L[lbI];$("lbImg").src=w.img;$("lbImg").alt=w.t;$("lbCap").textContent=T(w.t||"")+(w.place?" · "+T(w.place):"")+(L.length>1?`  (${lbI+1}/${L.length})`:"");$("lb").hidden=false;document.body.style.overflow="hidden";$("lbX").focus()}
 function lbClose(){$("lb").hidden=true;document.body.style.overflow="";LBL=null}
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-wmore]")){wlim=89;$("worksBody").innerHTML=worksGrid();return}
@@ -1182,8 +1206,8 @@ document.addEventListener("click",e=>{
   if(e.target.id==="lb")lbClose();
 });
 $("lbX").onclick=lbClose;$("lbN").onclick=()=>lbShow(lbI+1);$("lbP").onclick=()=>lbShow(lbI-1);
-{let sx=null;$("lb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});$("lb").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)lbShow(lbI+(dx>0?1:-1))},{passive:true})}
-document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft")lbShow(lbI+1);else if(e.key==="ArrowRight")lbShow(lbI-1)});
+{let sx=null;$("lb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});$("lb").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)lbShow(lbI+((dx>0)!==!!window.EN?1:-1))},{passive:true})}
+document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft")lbShow(lbI+(EN?-1:1));else if(e.key==="ArrowRight")lbShow(lbI+(EN?1:-1))});
 function bindQuick(){
   const f=$("quickForm"); if(!f)return;
   f.addEventListener("submit",e=>{e.preventDefault();
@@ -1204,12 +1228,12 @@ function calcOut(){
   const n=Math.max(1,Math.min(256,+$("kN").value||1)),r=RES[$("kR").value],codec=$("kC").value,motion=$("kM").value==="m",days=Math.max(1,Math.min(365,+$("kD").value||30));
   const mbps=(codec==="265"?r[1]:r[2])*n*(motion?0.35:1), tb=mbps*10.8*days/1000;
   const cnt=Math.max(1,Math.ceil(tb/20)), size=HDD.find(x=>x*cnt>=tb)||20;
-  const txt=`${n} كاميرا · ${r[0]} · H.${codec} · ${motion?"تسجيل عند الحركة":"تسجيل مستمر 24 ساعة"} · ${days} يوم`;
-  $("kOut").innerHTML=`<div class="k-big"><small>المساحة المطلوبة تقريباً</small><b>${tb<1?Math.ceil(tb*1000)+" جيجا":tb.toFixed(1)+" تيرا"}</b></div>
-   <div class="k-big"><small>الهارد المقترح</small><b>${cnt>1?cnt+" × ":""}${size} تيرا</b></div>
+  const txt=`${n} ${L("كاميرا","cameras")} · ${T(r[0])} · H.${codec} · ${motion?L("تسجيل عند الحركة","motion recording"):L("تسجيل مستمر 24 ساعة","24h continuous recording")} · ${days} ${L("يوم","days")}`;
+  $("kOut").innerHTML=`<div class="k-big"><small>المساحة المطلوبة تقريباً</small><b>${tb<1?Math.ceil(tb*1000)+L(" جيجا"," GB"):tb.toFixed(1)+L(" تيرا"," TB")}</b></div>
+   <div class="k-big"><small>الهارد المقترح</small><b>${cnt>1?cnt+" × ":""}${size}${L(" تيرا"," TB")}</b></div>
    <div class="k-big"><small>حجم البيانات الداخلة للجهاز</small><b dir="ltr">${Math.ceil(mbps)} Mbps</b></div>
    <p class="k-note">الأرقام تقديرية وبتختلف حسب الحركة في الصورة وإعدادات الكاميرا. في المعاينة بنحددلك الهارد وجهاز التسجيل المناسب بالظبط.</p>
-   <a class="btn wa" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عايز عرض سعر لنظام كاميرات:\n${txt}\nالمساحة المطلوبة: ${tb.toFixed(1)} تيرا (هارد ${cnt>1?cnt+" × ":""}${size} تيرا)`)}">اطلب عرض سعر بالنتيجة دي على الواتساب</a>`;
+   <a class="btn wa" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عايز عرض سعر لنظام كاميرات:\n${txt}\n${L("المساحة المطلوبة","Required storage")}: ${tb.toFixed(1)} TB (${L("هارد","HDD")} ${cnt>1?cnt+" × ":""}${size} TB)`)}">اطلب عرض سعر بالنتيجة دي على الواتساب</a>`;
 }
 function viewCalc(){return `<div class="crumb"><a href="#home">الرئيسية</a> / حاسبة الهارد</div>
  <section class="sec"><div class="sec-h"><h2>حاسبة مساحة هارد كاميرات المراقبة</h2></div>

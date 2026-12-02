@@ -38,3 +38,13 @@ Static site on GitHub Pages (branch `main`, domain in `CNAME`). No build server:
 
 ## Photos
 Blur faces and car plates in portfolio photos, except the owner's own face.
+
+## English / عربي (Dec 2026)
+- The site shows Arabic or English based on the visitor's phone language (any non-Arabic phone gets English). The `EN / عربي` button in the header switches and remembers the choice. `?lang=en` or `?lang=ar` in the URL forces a language.
+- How it works: pages are still written in Arabic. `i18n.js` (loaded first in `<head>`) switches `dir`/`lang` and, in English, translates every Arabic text node, `alt`/`aria-label`/`placeholder`/`title` and WhatsApp message text, using the dictionary in `i18n-en.js`.
+- `i18n-en.js` is GENERATED. Edit `_tools/i18n/*.tsv` (one line per string: `Arabic<TAB>English`) and patterns in `_tools/i18n/patterns.js`, then run `python3 _tools/build_i18n.py`.
+- Product names that start with a known name (e.g. name + model) are translated by prefix automatically.
+- After adding ANY product, offer, work photo or text: run `node _tools/i18n_check.js /tmp/missing.json x --static`. It must print `missing 0`. Anything it lists needs a line in a `.tsv` file.
+- In JS code, use `T(arabicText)` to translate a string you build yourself, and `L("عربي","English")` for inline UI text. Both return the Arabic unchanged on the Arabic site.
+- RTL-only CSS (left/right) has English overrides under `html.en` in `index.html`.
+- Offer banner IMAGES (img/off/) are still Arabic-only.

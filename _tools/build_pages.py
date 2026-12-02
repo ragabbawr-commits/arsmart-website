@@ -113,16 +113,17 @@ h2{font-family:"Reem Kufi","Readex Pro",sans-serif;font-size:1.3rem;margin:1.6em
 .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.svcs a{display:grid;gap:4px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid rgba(212,166,63,.3);text-decoration:none;color:var(--ink)}.svcs small{color:var(--muted)}
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.works img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid rgba(212,166,63,.3)}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--surface);border-radius:12px;padding:12px;border:1px solid var(--line)}.steps li::before{content:counter(s);color:var(--gold);font-weight:700;margin-left:6px}
+.steps li{counter-increment:s;background:var(--surface);border-radius:12px;padding:12px;border:1px solid var(--line)}.steps li::before{content:counter(s);color:var(--gold);font-weight:700;margin-inline-end:6px}
 details{border:1px solid rgba(212,166,63,.25);border-radius:12px;background:var(--surface);padding:0 14px;margin-bottom:8px}summary{cursor:pointer;padding:12px 0;font-weight:700}details p{color:var(--muted);margin:0 0 12px}
 .pd{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}@media (max-width:760px){.pd{grid-template-columns:1fr}}
 .pd .im{background:#fff;border-radius:16px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.pd .im img{width:100%;height:100%;object-fit:contain}
 .price{font-family:"Reem Kufi",sans-serif;font-size:1.8rem;color:var(--gold2);font-weight:700}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:400;width:38%}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:400;width:38%}
 .mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
 ul.det{direction:ltr;text-align:left;color:var(--muted);font-size:.9rem;padding-left:18px}
 footer{margin:50px -16px 0;padding:24px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold2)}footer b{color:var(--ink);display:block;margin-bottom:6px}
 .fab{position:fixed;left:16px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:15;box-shadow:0 10px 30px -8px rgba(37,184,100,.7)}.fab svg{width:28px;height:28px}
+html.en .fab{left:auto;right:16px}
 """
 
 def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=None):
@@ -136,15 +137,15 @@ def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=Non
         lds += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, **({"item": f"{SITE}/{u}"} if u is not None else {})} for i, (t, u) in enumerate(crumb)]}, ensure_ascii=False) + "</script>"
     svc_links = "".join(f'<a href="{up}services/{s["slug"]}.html">{e(s["name"])}</a><br>' for s in SERVICES)
     area_links = " · ".join(f'<a href="{up}areas/{a}.html">{e(n)}</a>' for a, n in AREAS)
-    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="{up}i18n.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AR SMART"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/{img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111"><link rel="icon" href="{up}img/logo-192.png?v=2"><link rel="apple-touch-icon" href="{up}img/logo-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="{up}assets/site.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-KJRENB4RR2"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-KJRENB4RR2');document.addEventListener('click',function(e){{var a=e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{{page:location.pathname}});var t=e.target.closest('a[href^="tel:"]');if(t)gtag('event','phone_click',{{}});}},true);</script>{lds}</head><body>
+<link rel="stylesheet" href="{up}assets/site.css?v=2"><script async src="https://www.googletagmanager.com/gtag/js?id=G-KJRENB4RR2"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-KJRENB4RR2');document.addEventListener('click',function(e){{var a=e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{{page:location.pathname}});var t=e.target.closest('a[href^="tel:"]');if(t)gtag('event','phone_click',{{}});}},true);</script>{lds}</head><body>
 <header><div class="w"><a class="logo" href="{up}"><img src="{up}img/logo-192.png?v=2" alt="AR SMART">AR SMART</a>
-<nav class="top"><a href="{up}#home">الرئيسية</a><a href="{up}#services">الخدمات</a><a href="{up}#works">أعمالنا</a><a class="keep" href="{up}#categories">المتجر</a><a href="{up}#calc">حاسبة الهارد</a><a class="keep" href="{up}#contact">اتصل بنا</a></nav></div></header>
+<nav class="top"><a href="{up}#home">الرئيسية</a><a href="{up}#services">الخدمات</a><a href="{up}#works">أعمالنا</a><a class="keep" href="{up}#categories">المتجر</a><a href="{up}#calc">حاسبة الهارد</a><a class="keep" href="{up}#contact">اتصل بنا</a><button class="langb" type="button" data-noi18n onclick="setLang(EN?'ar':'en')" style="margin-inline-start:8px;background:none;border:1px solid #D4A63F;color:#E9BC4C;border-radius:9px;padding:4px 10px;font:700 13px/1.2 inherit;cursor:pointer"><script>document.write(window.EN?"عربي":"EN")</script></button></nav></div></header>
 <main class="w">{cr}{body}</main>
 <footer><div class="w cols"><div><b>AR SMART · م. رجب مفتاح</b>Eng. Ragab Moftah<br>توريد وتركيب وبرمجة أنظمة الأمان والتحكم الذكي<br>واتساب واتصال: <span class="mono">01144772044</span> · <span class="mono">01061503410</span><br>ضمان 24 شهر · معاينة مجانية</div>
 <div><b>خدماتنا</b>{svc_links}</div><div><b>المناطق اللي بنخدمها</b>{area_links}</div></div></footer>
