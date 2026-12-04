@@ -48,3 +48,16 @@ Blur faces and car plates in portfolio photos, except the owner's own face.
 - In JS code, use `T(arabicText)` to translate a string you build yourself, and `L("عربي","English")` for inline UI text. Both return the Arabic unchanged on the Arabic site.
 - RTL-only CSS (left/right) has English overrides under `html.en` in `index.html`.
 - Offer banner IMAGES (img/off/) are still Arabic-only.
+
+## Smart locks sold out at the supplier (price list 1-12-2026)
+Set to `p:0` (hidden). When the owner says they're back: restore the price (catalog price +15%, rounded up to 50), then announce them. The R8 offer has `hide:1` in OFFERS; remove it when the R8 is back.
+
+| id | old p | model |
+|---|---|---|
+| lezn-2378 | 20600 | R8 Face |
+| lezn-1327 | 22100 | R8 Face |
+| lezn-2661 | 15900 | K9 Cat eye |
+| lezn-2745 | 17800 | i13 Cat eye |
+| levana-2781 | 13550 | I15Ai |
+| dnake-2964 | 7940 | A3-B (new list price 8,500) |
+| bosch-2809 | 50450 | EL600VF |
