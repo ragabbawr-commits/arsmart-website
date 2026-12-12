@@ -38,5 +38,8 @@
  [/^خدماتنا في (.+)$/, function(m,a){return 'Our services in '+T(a)}],
  [/^هل المعاينة في (.+) مجانية؟$/, function(m,a){return 'Is the site visit in '+T(a)+' free?'}],
  [/^بنركّب (.+) في$/, function(m,a){return 'We install '+T(a)+' in'}],
- [/^(.+) في ([^ ].*)$/, function(m,a,b){var x=T(a),y=T(b);return /[\u0600-\u06FF]/.test(x+y)?m:x+' in '+y}]
+ [/^(.+) في ([^ ].*)$/, function(m,a,b){var x=T(a),y=T(b);return /[\u0600-\u06FF]/.test(x+y)?m:x+' in '+y}],
+ [/^أعمالنا – (.+)$/, function(m,a){return 'Our Work – '+T(a)}],
+ [/^تركيبات من شغلنا: (.+)$/, function(m,a){return 'Our installations: '+T(a)}],
+ [/^كل التركيبات \((\d+)\) ←$/, 'All installations ($1) →']
 ]

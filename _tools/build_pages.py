@@ -137,7 +137,7 @@ def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=Non
         lds += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, **({"item": f"{SITE}/{u}"} if u is not None else {})} for i, (t, u) in enumerate(crumb)]}, ensure_ascii=False) + "</script>"
     svc_links = "".join(f'<a href="{up}services/{s["slug"]}.html">{e(s["name"])}</a><br>' for s in SERVICES)
     area_links = " · ".join(f'<a href="{up}areas/{a}.html">{e(n)}</a>' for a, n in AREAS)
-    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="{up}i18n.js?v=1"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="{up}i18n.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AR SMART"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/{img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111"><link rel="icon" href="{up}img/logo-192.png?v=2"><link rel="apple-touch-icon" href="{up}img/logo-192.png?v=2">

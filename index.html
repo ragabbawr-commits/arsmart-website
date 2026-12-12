@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -732,6 +732,15 @@ const brandMarquee=()=>`<div class="mq" role="region" aria-label="الماركا
 const WK={cam:"كاميرات",lock:"كوالين ذكية",home:"سمارت هوم",int:"إنتركم",acc:"أكسيس كنترول",net:"شبكات وراكات",sound:"ساوند وسنترالات",gate:"بوابات",elec:"لوحات كهرباء"};
 const WORKS=[
  // {img:"img/w/اسم-الصورة.jpg",k:"cam",t:"وصف الشغل",place:"المكان (اختياري)"}  — والنسخة الصغيرة في img/w/t/
+ {img:"img/w/lezn-wood-1.jpg",k:"lock",t:"كالون Lezn بكاميرا وبصمة وكارت على باب فيلا خشب"},
+ {img:"img/w/lezn-wood-2.jpg",k:"lock",t:"كالون Lezn الذكي بتشطيب لامع – تركيب جديد على باب مدخل"},
+ {img:"img/w/lezn-wood-screen.jpg",k:"lock",t:"الشاشة الداخلية لكالون Lezn – تشوف مين على الباب قبل ما تفتح"},
+ {img:"img/w/lezn-wood-3.jpg",k:"lock",t:"كالون Lezn بكاميرا عين سحرية على باب فيلا"},
+ {img:"img/w/lezn-wood-side.jpg",k:"lock",t:"كالون Lezn من الجنب – تركيب نظيف ودقيق في باب خشب"},
+ {img:"img/w/lezn-steel-1.jpg",k:"lock",t:"كالون Lezn بالوجه وكاميرا على باب شقة حديد"},
+ {img:"img/w/lezn-steel-2.jpg",k:"lock",t:"كالون Lezn بالوجه Face ID وكاميرا وبصمة وكارت"},
+ {img:"img/w/lezn-steel-screen.jpg",k:"lock",t:"الشاشة الداخلية لكالون Lezn على باب شقة"},
+ {img:"img/w/lezn-steel-edge.jpg",k:"lock",t:"تركيب لسان كالون Lezn في باب حديد – شغل دقيق"},
  {img:"img/w/sw-glass-4.jpg",k:"home",t:"تركيب مفاتيح سمارت تاتش زجاج أسود 3 خط و2 خط – تحكم من الموبايل"},
  {img:"img/w/sw-glass-3v.jpg",k:"home",t:"3 مفاتيح سمارت 3 خط بإضاءة زرقاء على حيطة واحدة"},
  {img:"img/w/sw-glass-2.jpg",k:"home",t:"مفتاح سمارت تاتش 2 خط بعد التركيب والتشغيل"},
@@ -784,7 +793,11 @@ const WORKS=[
  {img:"img/w/bullet-arm.jpg",k:"cam",t:"كاميرا على ذراع حائط لتغطية الشارع"},
 ];
 let wfilt="all",wlim=8;
-const worksGrid=()=>{const l=WORKS.filter(w=>wfilt==="all"||w.k===wfilt);return `<div class="works">${l.slice(0,wlim).map(w=>`<button class="work" type="button" data-lb="${WORKS.indexOf(w)}"><img src="${esc(w.img.replace("img/w/","img/w/t/"))}" alt="${esc(w.t)}" loading="lazy"><span><b>${esc(w.t)}</b><small>${esc(w.place||WK[w.k]||"")}</small></span></button>`).join("")}</div>${l.length>wlim?`<div class="more"><button class="btn ghost" type="button" data-wmore>شوف كل الأعمال (${l.length})</button></div>`:""}`};
+/* تركيبات من شغلنا تحت كل قسم ومنتج — القسم بيتربط بنوع الشغل */
+const CAT_WK={cams:"cam",rec:"cam",intercom:"int",locks:"lock",lockacc:"lock",access:"acc",smarthome:"home",sound:"sound",pbx:"sound",network:"net"};
+const worksFor=(k,n=4)=>{const l=k?WORKS.filter(w=>w.k===k):[];if(!l.length)return"";return `<section class="sec"><div class="sec-h"><h2>تركيبات من شغلنا: ${WK[k]}</h2>${l.length>n?`<a href="#works/${k}">كل التركيبات (${l.length}) ←</a>`:""}</div><div class="works">${l.slice(0,n).map(w=>`<button class="work" type="button" data-lb="${WORKS.indexOf(w)}" data-lbk="${k}"><img src="${esc(w.img.replace("img/w/","img/w/t/"))}" alt="${esc(w.t)}" loading="lazy"><span><b>${esc(w.t)}</b><small>${esc(w.place||WK[w.k]||"")}</small></span></button>`).join("")}</div></section>`};
+
+const worksGrid=()=>{const l=WORKS.filter(w=>wfilt==="all"||w.k===wfilt);return `<div class="works">${l.slice(0,wlim).map(w=>`<button class="work" type="button" data-lb="${WORKS.indexOf(w)}"${wfilt!=="all"?` data-lbk="${wfilt}"`:""}><img src="${esc(w.img.replace("img/w/","img/w/t/"))}" alt="${esc(w.t)}" loading="lazy"><span><b>${esc(w.t)}</b><small>${esc(w.place||WK[w.k]||"")}</small></span></button>`).join("")}</div>${l.length>wlim?`<div class="more"><button class="btn ghost" type="button" data-wmore>شوف كل الأعمال (${l.length})</button></div>`:""}`};
 const SOCIAL=`<div class="ctas"><a class="btn gold" href="https://www.tiktok.com/@ragabmoftah1" target="_blank" rel="noopener">${ico("play")}فيديوهات شغلنا على تيك توك</a><a class="btn ghost" href="https://www.youtube.com/@ragabmoftah1" target="_blank" rel="noopener">${ico("play")}قناتنا على يوتيوب</a></div>`;
 const worksSec=()=>`<section class="sec" id="works"><div class="sec-h"><h2>أعمالنا</h2></div>${WORKS.length?`${chipRow([...new Set(WORKS.map(w=>w.k))],wfilt,"data-wk","نوع الشغل",v=>WK[v]||v)}<div id="worksBody">${worksGrid()}</div><div style="margin-top:14px">${SOCIAL}</div>`:`<div class="panel works-empty">${ico("photo")}<p>صور من مواقع ركّبنا فيها كاميرات وكوالين وسمارت هوم هتنزل هنا قريباً. لحد ما تنزل، اتفرج على فيديوهات التركيب والبرمجة من الشغل الحقيقي.</p>${SOCIAL}</div>`}</section>`;
 
@@ -919,7 +932,7 @@ function catBody(c){
 function viewCat(c){
   const n=inCat(c).length;
   return `<div class="crumb"><a href="#home">الرئيسية</a> / <a href="#categories">الأقسام</a> / ${c.name}</div>
-  <section class="sec"><div class="sec-h"><h2>${c.name}</h2></div>${n>8?searchBox():""}<div id="catBody">${catBody(c)}</div></section>`;
+  <section class="sec"><div class="sec-h"><h2>${c.name}</h2></div>${n>8?searchBox():""}<div id="catBody">${catBody(c)}</div></section>${worksFor(CAT_WK[c.id])}`;
 }
 function brandBody(b){
   const list=inBrand(b);
@@ -1061,6 +1074,7 @@ function viewProduct(p){
    <div class="pd-acts">${p.p?`<a class="btn gold" href="${wa(msg)}" target="_blank" rel="noopener">اطلب الآن على الواتساب</a><button class="btn ghost" type="button" data-add="${p.id}">${ico("plus",2)}أضف للسلة</button>${RETAIL(p)?"":`<a class="btn inst" href="${wa(`السلام عليكم، عايز أطلب توريد وتركيب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}`)}" target="_blank" rel="noopener">${ico("tool")}اطلب توريد وتركيب</a>`}`:p.soon?`<a class="btn gold" href="${wa(ask.replace("عايز أسأل عن:","عايز أحجز المنتج ده أول ما ينزل:"))}" target="_blank" rel="noopener">احجز أول ما ينزل على الواتساب</a>`:`<a class="btn gold" href="${wa(ask.replace("عايز أسأل عن:","المنتج ده هيتوفر إمتى؟"))}" target="_blank" rel="noopener">اسأل عن التوفر على الواتساب</a>`}</div>
    <a class="btn ghost" href="${wa(ask)}" target="_blank" rel="noopener" style="justify-self:start">عندك سؤال عن المنتج؟ اسألنا</a>
   </div></div></section>${pdExtras(p)}${det}
+  ${worksFor(CAT_WK[(catOf(p)||{}).id])}
   ${rel.length?`<section class="sec"><div class="sec-h"><h2>منتجات مشابهة</h2></div>${grid(rel)}</section>`:""}`;
 }
 function viewBrand(b){
@@ -1119,6 +1133,7 @@ function route(){
   if(h.startsWith("#c-")){const [hc,sub]=h.split("/");const c=CATS.find(x=>"#c-"+x.id===hc);if(c){if(sub&&TYPES[sub]&&h!==lastSub){tfilt=sub;lastSub=h}html=viewCat(c);title=(sub&&TYPES[sub]?TYPES[sub]:c.name)+" | AR SMART"}}
   else if(h.startsWith("#b-")){const b=BRANDS.find(x=>"#b-"+x.id===h);if(b){html=viewBrand(b);title=b.en+" | AR SMART"}}
   else if(h.startsWith("#p-")){const p=PRODUCTS.find(x=>"#p-"+x.id===h);if(p){html=viewProduct(p);title=T(p.n)+" "+p.m+" | AR SMART"}}
+  else if(h.startsWith("#works/")&&WK[h.slice(7)]){wfilt=h.slice(7);wlim=24;html=`<div class="crumb"><a href="#home">الرئيسية</a> / <a href="#works">أعمالنا</a> / ${WK[wfilt]}</div>`+worksSec();title="أعمالنا – "+WK[wfilt]+" | AR SMART"}
   else if(h==="#book"){html=viewBook();title="احجز معاينة | AR SMART"}
   else if(h==="#all"){html=viewAll();title="كل المنتجات | AR SMART"}
   else if(h==="#offers-all"){html=`<div class="crumb"><a href="#home">الرئيسية</a> / العروض</div>`+offersSec();title="العروض | AR SMART"}
@@ -1204,9 +1219,9 @@ let LBL=null;
 function lbShow(i,list){if(list)LBL=list;else if(!$("lb").hidden&&LBL){}else LBL=WORKS;const L=LBL;if(!L.length)return;lbI=(i+L.length)%L.length;const w=L[lbI];$("lbImg").src=w.img;$("lbImg").alt=w.t;$("lbCap").textContent=T(w.t||"")+(w.place?" · "+T(w.place):"")+(L.length>1?`  (${lbI+1}/${L.length})`:"");$("lb").hidden=false;document.body.style.overflow="hidden";$("lbX").focus()}
 function lbClose(){$("lb").hidden=true;document.body.style.overflow="";LBL=null}
 document.addEventListener("click",e=>{
-  if(e.target.closest("[data-wmore]")){wlim=89;$("worksBody").innerHTML=worksGrid();return}
+  if(e.target.closest("[data-wmore]")){wlim=1e4;$("worksBody").innerHTML=worksGrid();return}
   const wk=e.target.closest("[data-wk]");if(wk){wfilt=wk.dataset.wk;$("worksBody").innerHTML=worksGrid();wk.parentNode.querySelectorAll("[data-wk]").forEach(c=>c.setAttribute("aria-pressed",c===wk));return}
-  const lb=e.target.closest("[data-lb]");if(lb){lbShow(+lb.dataset.lb,WORKS);return}
+  const lb=e.target.closest("[data-lb]");if(lb){const k=lb.dataset.lbk,list=k?WORKS.filter(w=>w.k===k):WORKS;lbShow(list.indexOf(WORKS[+lb.dataset.lb]),list);return}
   const pm=e.target.closest("#pdMain");if(pm){const th=[...document.querySelectorAll(".pd-thumbs [data-gi]")].map(b=>b.dataset.gi);const cur=pm.querySelector("img")?.getAttribute("src");const t=(document.querySelector(".pd h1")||{}).textContent||"";const L=(th.length?th:[cur]).filter(Boolean).map(u=>({img:u,t}));if(L.length){lbShow(Math.max(0,L.findIndex(x=>x.img===cur)),L)}return}
   if(e.target.id==="lb")lbClose();
 });
