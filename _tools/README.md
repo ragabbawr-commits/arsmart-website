@@ -61,3 +61,8 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 | levana-2781 | 13550 | I15Ai |
 | dnake-2964 | 7940 | A3-B (new list price 8,500) |
 | bosch-2809 | 50450 | EL600VF |
+
+## SIB price list 8-12-2026
+- All sib-/sibl-/zoom- items matched by code are set to the SIB catalog price exactly (no +15%). Checkmark / OUT OF STOCK items are p:0.
+- New: sibl-3073 (L03A-A1, 3,000), sib-3059 (Wireless Button, 350), both `"new":1` (green «جديد» badge). sibl-2575 (L03B-B1) is back in stock at 3,000.
+- Not added yet: the SIB power supply + battery line (codes 3053, 3060-3072) from Access_Control_SIB_4.pdf.

@@ -187,6 +187,7 @@ button{font:inherit}
 .pd-price s.was,.off-price s.was{font-size:.6em;color:#9a9a9a;font-weight:400;text-decoration-thickness:1.5px}
 .dbadge{display:inline-block;font-size:.8rem;vertical-align:middle;background:#e0482f;color:#fff;border-radius:999px;padding:3px 10px;font-family:var(--body);font-weight:600}
 .card .im,.card .pic{position:relative}
+.ntag{position:absolute;bottom:8px;inset-inline-end:8px;z-index:2;background:#1f9d55;color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;font-family:var(--body)}
 .dtag{position:absolute;top:8px;inset-inline-end:8px;z-index:2;background:#e0482f;color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;font-family:var(--body)}
 .dstrip{background:linear-gradient(90deg,#b8321f,#e0482f);color:#fff;text-align:center;font-weight:600;padding:8px 12px;font-size:.92rem}
 .price.soon,.pd-price.soon{color:#7fd1ff}
@@ -495,7 +496,7 @@ footer .areas{line-height:1.9}
   </div>
 </div>
 
-<script src="catalog.js?v=32"></script>
+<script src="catalog.js?v=33"></script>
 <script>
 (function(){const b=document.getElementById("langBtn");if(b&&window.EN){b.textContent="عربي";b.setAttribute("aria-label","اللغة العربية");b.setAttribute("lang","ar");const n=document.getElementById("lbN"),p=document.getElementById("lbP");if(n&&p){n.textContent="›";p.textContent="‹"}}})();
 const WA="201144772044";
@@ -716,7 +717,7 @@ function card(p){
   const pic=p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="ph">${ico(catOf(p).ic,1.2)}<span>${esc(p.m)}</span></div>`;
   const price=p.soon?`<div class="price soon">قريباً</div>`:p.p?`<div class="price">${was(p)}${fmt(p.p)} <small>ج.م</small></div>`:`<div class="price oos">نفذ المخزون</div>`;
   const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}`:""}`;
-  return `<article class="card"><a class="pic" href="#p-${p.id}" aria-label="${esc(p.n)}">${pic}<span class="tag">${esc(p.b)}</span>${p.p0?`<span class="dtag">خصم ${DP(p)}%</span>`:""}</a>
+  return `<article class="card"><a class="pic" href="#p-${p.id}" aria-label="${esc(p.n)}">${pic}<span class="tag">${esc(p.b)}</span>${p.p0?`<span class="dtag">خصم ${DP(p)}%</span>`:""}${p.new&&p.p?`<span class="ntag">جديد</span>`:""}</a>
   <div class="body"><h3><a href="#p-${p.id}">${esc(p.n)}</a></h3><div class="model">${esc(p.m)}${freqOf(p)?` · <b class="fq">${FREQ[freqOf(p)].replace(/ \(.*\)/,"")}</b>`:""}</div>${price}
   <div class="row">${p.p?`<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">اطلب الآن</a>
   <button class="add${q?" in":""}" type="button" data-add="${p.id}" aria-label="${q?"في السلة: "+q:"أضف للسلة"}">${ico(q?"check":"plus",2)}</button>`:p.soon?`<a class="btn ghost" href="${wa(`السلام عليكم، عايز أحجز المنتج ده أول ما ينزل:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}`)}" target="_blank" rel="noopener">احجز أول ما ينزل</a>`:`<a class="btn ghost" href="${wa(`السلام عليكم، المنتج ده هيتوفر إمتى؟\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}`)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div></div></article>`;
