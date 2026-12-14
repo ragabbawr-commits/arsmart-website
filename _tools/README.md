@@ -64,5 +64,6 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 
 ## SIB price list 8-12-2026
 - All sib-/sibl-/zoom- items matched by code are set to the SIB catalog price exactly (no +15%). Checkmark / OUT OF STOCK items are p:0.
+- SIB items never get the 10% lock discount (DISC_ON excludes b==="SIB"), per Ragab 14-12-2026.
 - New: sibl-3073 (L03A-A1, 3,000), sib-3059 (Wireless Button, 350), both `"new":1` (green «جديد» badge). sibl-2575 (L03B-B1) is back in stock at 3,000.
 - UPS power supplies (431, 434=zoom-434, 3053, 3060-3072) added at catalog price, no discount (cat access). Prices of short codes (81, 57, 23, 12, 140, 886) and 1956, 1977, 2429 corrected from row-aligned extraction.

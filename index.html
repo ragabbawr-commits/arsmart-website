@@ -615,7 +615,7 @@ PRODUCTS.push(...(window.CATALOG||[]));
 /* ===== خصم الكوالين الذكية بس: غيّر الرقم (0 = مفيش خصم) ===== */
 const DISC=10;
 const dp=v=>v<200?Math.round(v*(100-DISC)/100):Math.round(v*(100-DISC)/100/5)*5;
-const DISC_ON=x=>x.cat==="lock"&&x.t!=="elock";
+const DISC_ON=x=>x.cat==="lock"&&x.t!=="elock"&&x.b!=="SIB";
 if(DISC)PRODUCTS.forEach(x=>{if(x.p&&!x.p0&&DISC_ON(x)){x.p0=x.p;x.p=dp(x.p)}});
 const DP=x=>x.p0?Math.round(100-100*x.p/x.p0):0;
 const was=(p,cls)=>p.p0?`<s class="${cls||"was"}">${fmt(p.p0)}</s>`:"";
