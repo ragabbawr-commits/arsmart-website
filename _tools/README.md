@@ -67,3 +67,9 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - SIB items never get the 10% lock discount (DISC_ON excludes b==="SIB"), per Ragab 14-12-2026.
 - New: sibl-3073 (L03A-A1, 3,000), sib-3059 (Wireless Button, 350), both `"new":1` (green «جديد» badge). sibl-2575 (L03B-B1) is back in stock at 3,000.
 - UPS power supplies (431, 434=zoom-434, 3053, 3060-3072) added at catalog price, no discount (cat access). Prices of short codes (81, 57, 23, 12, 140, 886) and 1956, 1977, 2429 corrected from row-aligned extraction.
+
+## Lock price lists 14/16-12-2026 (Levana 4, Bosch 4, Lezn 5, Dnake 2)
+- Existing prices already matched (catalog x1.15 rounded). Still sold out (p:0): levana-2781/2784/2785, bosch-2809, lezn-2396/2679/2516/2514/1327, dnake-2964.
+- levana-2776 (R03 Ai) back in stock, marked "new":1.
+- Added 23 Levana items with "new":1: cat-eye 2818 2780 2823 3077 3075 2824 2774 2777 2821 3076 3074; face 3080 2822 2820; glass 3099 3096 3100 3106 3097; hotel B-RF 3047-3050.
+- Owner (16-12): all smart locks keep the 10% discount (SIB stays excluded, per 14-12).
