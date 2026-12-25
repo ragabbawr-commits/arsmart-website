@@ -73,3 +73,6 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - levana-2776 (R03 Ai) back in stock, marked "new":1.
 - Added 23 Levana items with "new":1: cat-eye 2818 2780 2823 3077 3075 2824 2774 2777 2821 3076 3074; face 3080 2822 2820; glass 3099 3096 3100 3106 3097; hotel B-RF 3047-3050.
 - Owner (16-12): all smart locks keep the 10% discount (SIB stays excluded, per 14-12).
+
+## EZVIZ smart locks 22-12-2026
+- Added ezviz-3081 DL03, ezviz-3084 DL05, ezviz-3082 DL06, ezviz-3083 DL50FVS: catalog x1.15 rounded, "new":1, 10% lock discount applies.
