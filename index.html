@@ -917,7 +917,7 @@ const FREQ={"125":"125KHz (EM)","1356":"13.56MHz (IC)","dual":"125KHz + 13.56MHz
 const freqOf=p=>{const h=(p.h||[]).find(x=>x[0]==="التردد");if(!h)return "";const v=h[1];const a=/125/.test(v),b=/13\.56/.test(v);return /UHF/.test(v)?"uhf":a&&b?"dual":a?"125":b?"1356":""};
 const TORD=Object.keys(TYPES);const FORD=["125","1356","dual","uhf",""];
 const sortList=l=>sortList0(l).filter(LIVE);
-const sortList0=l=>{if(sortBy==="def"&&l.length&&l.every(p=>p.cat==="lock"))return [...l].sort((x,y)=>(y.p||0)-(x.p||0));const a=[...l];if(sortBy==="asc")return a.sort((x,y)=>(x.p||1e9)-(y.p||1e9));if(sortBy==="desc")return a.sort((x,y)=>(y.p||0)-(x.p||0));
+const sortList0=l=>{if(sortBy==="def"&&l.length&&l.every(p=>p.cat==="lock")){const mx={};l.forEach(p=>{mx[p.b]=Math.max(mx[p.b]||0,p.p||0)});return [...l].sort((x,y)=>x.b===y.b?(y.p||0)-(x.p||0):(mx[y.b]-mx[x.b])||x.b.localeCompare(y.b))}const a=[...l];if(sortBy==="asc")return a.sort((x,y)=>(x.p||1e9)-(y.p||1e9));if(sortBy==="desc")return a.sort((x,y)=>(y.p||0)-(x.p||0));
  return a.sort((x,y)=>{const t=(x.t?TORD.indexOf(x.t):-1)-(y.t?TORD.indexOf(y.t):-1);if(t)return t;const f=FORD.indexOf(freqOf(x))-FORD.indexOf(freqOf(y));if(f)return f;return (x.p||1e9)-(y.p||1e9)})};
 const freqRow=l=>{const fs=FORD.filter(f=>f&&l.some(p=>freqOf(p)===f));if(!fs.includes(ffilt))ffilt="all";return fs.length>1||(fs.length===1&&l.some(p=>!freqOf(p))&&false)?chipRow(fs,ffilt,"data-fr","التردد",v=>FREQ[v]):""};
 const byFreq=l=>ffilt==="all"?l:l.filter(p=>freqOf(p)===ffilt);
@@ -934,13 +934,14 @@ function catBody(c){
   const list=inCat(c);
   const ts=[...new Set(list.map(p=>p.t).filter(Boolean))].sort((a,b)=>tIdx(a)-tIdx(b));
   if(!ts.includes(tfilt))tfilt="all";
-  const byT=tfilt==="all"?list:list.filter(p=>p.t===tfilt);
-  const bs=[...new Set(byT.map(p=>p.b))];
+  const bs=[...new Set(list.map(p=>p.b))];
   if(!bs.includes(filt))filt="all";
+  if(filt!=="all")tfilt="all";
+  const byT=tfilt==="all"?list:list.filter(p=>p.t===tfilt);
   const byB=filt==="all"?byT:byT.filter(p=>p.b===filt);
   const fr=freqRow(byB);
   const shown=sortList(byFreq(byB).filter(matchQ));
-  return `${chipRow(ts,tfilt,"data-t","النوع",v=>TYPES[v]||v)}${chipRow(bs,filt,"data-f","الماركة")}${fr}${sortRow(shown)}<p class="count">${shown.length} منتج</p>${pgrid(shown)}`;
+  return `${chipRow(bs,filt,"data-f","الماركة")}${chipRow(ts,tfilt,"data-t","النوع",v=>TYPES[v]||v)}${fr}${sortRow(shown)}<p class="count">${shown.length} منتج</p>${pgrid(shown)}`;
 }
 function viewCat(c){
   const n=inCat(c).length;
@@ -1195,7 +1196,7 @@ const sync=()=>{save();renderCart();refreshCards()};
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t)return;
-  if(t.dataset.f){filt=t.dataset.f;lim=PAGE;rerender();return}
+  if(t.dataset.f){filt=t.dataset.f;tfilt="all";ffilt="all";lim=PAGE;rerender();return}
   if(t.dataset.t){tfilt=t.dataset.t;filt="all";ffilt="all";lim=PAGE;rerender();return}
   if(t.dataset.fr){ffilt=t.dataset.fr;lim=PAGE;rerender();return}
   if(t.dataset.sort){sortBy=t.dataset.sort;lim=PAGE;rerender();return}
