@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -463,7 +463,9 @@ footer .areas{line-height:1.9}
     <div><b style="color:var(--ink)">AR SMART</b> · م. رجب مفتاح · Eng. Ragab Moftah</div>
     <div>واتساب واتصال: <span class="ph">01144772044</span> · <span class="ph">01061503410</span></div>
     <div class="flinks">خدماتنا: <a href="services/cctv.html">كاميرات المراقبة</a> · <a href="services/smart-locks.html">الكوالين الذكية</a> · <a href="services/smart-home.html">السمارت هوم و KNX</a> · <a href="services/intercom.html">الإنتركم الصوتي والمرئي</a> · <a href="services/access-control.html">الأكسيس كنترول والحضور والانصراف</a> · <a href="services/networking.html">الشبكات والواي فاي</a> · <a href="services/sound-system.html">الساوند سيستم والسنترالات</a> · <a href="services/electronic-gates.html">البوابات الإلكترونية</a></div>
-    <div class="flinks">بنوصلك في: <a href="areas/el-shorouk.html">الشروق</a> · <a href="areas/new-cairo.html">التجمع الخامس</a> · <a href="areas/el-obour.html">العبور</a> · <a href="areas/badr.html">بدر</a> · <a href="areas/madinaty.html">مدينتي</a> · <a href="areas/al-rehab.html">الرحاب</a> · <a href="areas/katameya.html">القطامية</a> · <a href="areas/mokattam.html">المقطم</a> · <a href="areas/nasr-city.html">مدينة نصر</a> · <a href="areas/sodic-east.html">سوديك إيست</a> · <a href="areas/sodic-villette.html">سوديك فيليت</a> · <a href="areas/new-capital.html">العاصمة الإدارية</a> · <a href="areas/international-medical-center.html">المركز الطبي العالمي</a> · <a href="areas/sheikh-zayed.html">الشيخ زايد</a></div>
+    <div class="flinks">مواعيد العمل: السبت إلى الخميس (الجمعة إجازة) · <a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a> · <a href="mailto:arsmart1482023@gmail.com">arsmart1482023@gmail.com</a></div>
+ <div class="flinks"><a href="#warranty">سياسة الضمان</a> · <a href="#returns">الاستبدال والاسترجاع</a> · <a href="#privacy">سياسة الخصوصية</a></div>
+ <div class="flinks">بنوصلك في: <a href="areas/el-shorouk.html">الشروق</a> · <a href="areas/new-cairo.html">التجمع الخامس</a> · <a href="areas/el-obour.html">العبور</a> · <a href="areas/badr.html">بدر</a> · <a href="areas/madinaty.html">مدينتي</a> · <a href="areas/al-rehab.html">الرحاب</a> · <a href="areas/katameya.html">القطامية</a> · <a href="areas/mokattam.html">المقطم</a> · <a href="areas/nasr-city.html">مدينة نصر</a> · <a href="areas/sodic-east.html">سوديك إيست</a> · <a href="areas/sodic-villette.html">سوديك فيليت</a> · <a href="areas/new-capital.html">العاصمة الإدارية</a> · <a href="areas/international-medical-center.html">المركز الطبي العالمي</a> · <a href="areas/sheikh-zayed.html">الشيخ زايد</a></div>
   </footer>
 </div>
 
@@ -496,7 +498,7 @@ footer .areas{line-height:1.9}
   </div>
 </div>
 
-<script src="catalog.js?v=40"></script>
+<script src="catalog.js?v=41"></script>
 <script>
 (function(){const b=document.getElementById("langBtn");if(b&&window.EN){b.textContent="عربي";b.setAttribute("aria-label","اللغة العربية");b.setAttribute("lang","ar");const n=document.getElementById("lbN"),p=document.getElementById("lbP");if(n&&p){n.textContent="›";p.textContent="‹"}}})();
 const WA="201144772044";
@@ -1152,6 +1154,7 @@ function route(){
   else if(h==="#all"){html=viewAll();title="كل المنتجات | AR SMART"}
   else if(h==="#offers-all"){html=`<div class="crumb"><a href="#home">الرئيسية</a> / العروض</div>`+offersSec();title="العروض | AR SMART"}
   else if(h==="#search"){html=viewSearch();title="بحث | AR SMART"}
+  else if(POL[h.slice(1)]){html=viewPol(h.slice(1));title=POL[h.slice(1)].t+" | AR SMART"}
   else if(h==="#calc"){html=viewCalc();title="حاسبة مساحة هارد الكاميرات | AR SMART"}
   else if(h==="#brands"){html=`<div class="crumb"><a href="#home">الرئيسية</a> / الماركات</div><section class="sec"><div class="sec-h"><h2>الماركات</h2></div>${brandStrip(null,true)}</section>`}
   if(!html){html=viewHome()}
@@ -1270,6 +1273,24 @@ function calcOut(){
    <p class="k-note">الأرقام تقديرية وبتختلف حسب الحركة في الصورة وإعدادات الكاميرا. في المعاينة بنحددلك الهارد وجهاز التسجيل المناسب بالظبط.</p>
    <a class="btn wa" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عايز عرض سعر لنظام كاميرات:\n${txt}\n${L("المساحة المطلوبة","Required storage")}: ${tb.toFixed(1)} TB (${L("هارد","HDD")} ${cnt>1?cnt+" × ":""}${size} TB)`)}">اطلب عرض سعر بالنتيجة دي على الواتساب</a>`;
 }
+const POL={
+warranty:{t:"سياسة الضمان",b:[
+["مدة الضمان","ضمان 24 شهر ضد عيوب الصناعة على الأجهزة اللي بنوردها ونركبها، والضمان بيشمل التركيب.","المشتركات والشواحن والباور بانك ضمانها سنة واحدة."],
+["الضمان بيشمل","إصلاح أو استبدال الجهاز اللي فيه عيب صناعة.","زيارة الفني لو المشكلة من التركيب أو البرمجة اللي عملناها."],
+["الضمان مبيشملش","سوء الاستخدام أو الكسر أو دخول المياه للأجهزة الداخلية.","الأعطال اللي سببها الكهرباء، زي ارتفاع الجهد أو الانقطاع أو الصواعق.","فك الجهاز أو تعديله أو نقله أو تركيبه عن طريق حد غيرنا.","البطاريات والمستهلكات."],
+["إزاي تطلب الضمان","ابعتلنا على الواتساب صورة الجهاز ووصف المشكلة وتاريخ التركيب، وهنحدد معاك معاد."]]},
+returns:{t:"سياسة الاستبدال والاسترجاع",b:[
+["خلال 14 يوم","تقدر تستبدل أو ترجّع المنتج خلال 14 يوم من الاستلام، بشرط يكون بحالته الأصلية وبكرتونته وكل مشتملاته ومن غير تركيب أو استخدام."],
+["بعد التركيب","المنتج اللي اتركب واشتغل بيدخل تحت الضمان، ومصاريف التركيب والبرمجة مبتترجعش."],
+["الطلبات الخاصة","المنتجات اللي بنطلبها مخصوص ليك بنتفق معاك على شروطها قبل الطلب."],
+["إزاي تطلب","ابعتلنا على الواتساب رقم الطلب أو صورة المنتج، وهنتفق على الاستبدال أو طريقة رد المبلغ."]]},
+privacy:{t:"سياسة الخصوصية",b:[
+["مبنطلبش تسجيل","الموقع مفيهوش حسابات ولا بيطلب بيانات دفع."],
+["طلباتك بتوصلنا على الواتساب","لما تطلب منتج أو معاينة بيتفتح واتساب برسالة جاهزة. البيانات اللي بتكتبها، زي الاسم والمنطقة والطلب، بتوصلنا على الواتساب بس، وبنستخدمها للرد والتركيب والضمان."],
+["على جهازك","السلة واسمك ومنطقتك (لو كتبتهم) بيتحفظوا على جهازك بس عشان متكتبهمش كل مرة."],
+["إحصائيات الزيارات","بنستخدم Google Analytics عشان نعرف عدد الزوار والصفحات اللي بيتفرجوا عليها، من غير ما نعرف إنت مين."],
+["مبنشاركش بياناتك","مبنبيعش ولا بنشارك بياناتك مع أي حد."]]}};
+const viewPol=k=>{const x=POL[k];return `<div class="crumb"><a href="#home">الرئيسية</a> / ${x.t}</div><section class="sec"><div class="sec-h"><h1 style="font-size:1.5rem">${x.t}</h1></div>${x.b.map(([h,...l])=>`<h3 style="margin:18px 0 6px">${h}</h3><ul style="margin:0;padding-inline-start:20px;line-height:1.9">${l.map(i=>`<li>${i}</li>`).join("")}</ul>`).join("")}<p style="margin-top:22px;color:var(--muted)">لأي استفسار: واتساب 01144772044 · 01061503410 · arsmart1482023@gmail.com</p></section>`};
 function viewCalc(){return `<div class="crumb"><a href="#home">الرئيسية</a> / حاسبة الهارد</div>
  <section class="sec"><div class="sec-h"><h2>حاسبة مساحة هارد كاميرات المراقبة</h2></div>
  <p class="calc-intro">اعرف محتاج هارد كام تيرا عشان تحتفظ بالتسجيل المدة اللي انت عايزها.</p>

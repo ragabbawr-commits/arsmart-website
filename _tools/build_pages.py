@@ -137,7 +137,7 @@ def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=Non
         lds += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t, **({"item": f"{SITE}/{u}"} if u is not None else {})} for i, (t, u) in enumerate(crumb)]}, ensure_ascii=False) + "</script>"
     svc_links = "".join(f'<a href="{up}services/{s["slug"]}.html">{e(s["name"])}</a><br>' for s in SERVICES)
     area_links = " · ".join(f'<a href="{up}areas/{a}.html">{e(n)}</a>' for a, n in AREAS)
-    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="{up}i18n.js?v=2"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+    out = f"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="{up}i18n.js?v=3"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AR SMART"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/{img}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111"><link rel="icon" href="{up}img/logo-192.png?v=2"><link rel="apple-touch-icon" href="{up}img/logo-192.png?v=2">
@@ -148,7 +148,7 @@ def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=Non
 <nav class="top"><a href="{up}#home">الرئيسية</a><a href="{up}#services">الخدمات</a><a href="{up}#works">أعمالنا</a><a class="keep" href="{up}#categories">المتجر</a><a href="{up}#calc">حاسبة الهارد</a><a class="keep" href="{up}#contact">اتصل بنا</a><button class="langb" type="button" data-noi18n onclick="setLang(EN?'ar':'en')" style="margin-inline-start:8px;background:none;border:1px solid #D4A63F;color:#E9BC4C;border-radius:9px;padding:4px 10px;font:700 13px/1.2 inherit;cursor:pointer"><script>document.write(window.EN?"عربي":"EN")</script></button></nav></div></header>
 <main class="w">{cr}{body}</main>
 <footer><div class="w cols"><div><b>AR SMART · م. رجب مفتاح</b>Eng. Ragab Moftah<br>توريد وتركيب وبرمجة أنظمة الأمان والتحكم الذكي<br>واتساب واتصال: <span class="mono">01144772044</span> · <span class="mono">01061503410</span><br>ضمان 24 شهر · معاينة مجانية</div>
-<div><b>خدماتنا</b>{svc_links}</div><div><b>المناطق اللي بنخدمها</b>{area_links}</div></div></footer>
+<div><b>معلومات</b><a href="{up}index.html#warranty">سياسة الضمان</a><br><a href="{up}index.html#returns">الاستبدال والاسترجاع</a><br><a href="{up}index.html#privacy">سياسة الخصوصية</a><br><a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a><br>مواعيد العمل: السبت إلى الخميس</div><div><b>خدماتنا</b>{svc_links}</div><div><b>المناطق اللي بنخدمها</b>{area_links}</div></div></footer>
 {FAB}<nav class="bnav"><a href="{up}#home">🏠<span>الرئيسية</span></a><a href="{up}#categories">🛒<span>المتجر</span></a><a href="tel:+201144772044">📞<span>اتصل</span></a><a class="wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">💬<span>واتساب</span></a></nav></body></html>"""
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
