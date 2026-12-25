@@ -32,7 +32,7 @@ Static site on GitHub Pages (branch `main`, domain in `CNAME`). No build server:
   - under 1000 → to the nearest 5
   - under 10000 → to the nearest 10
   - else → to the nearest 50
-- EXCEPTION (owner, 31-10-2026): SIB catalog items (ids `sib-*`, `sibl-*`, `zoom-*`) must be the catalog price exactly, no +15%. Not applied yet.
+- EXCEPTION (owner, 31-10-2026): SIB catalog items (ids `sib-*`, `sibl-*`, `zoom-*`) must be the catalog price exactly, no +15%. Applied 26-12-2026 to all zoom-* from ACCESS_CONTROL_2 (22-10-2026); zoom-2044 stays 800 (owner confirmed 18-12). sib-2449 NT04 fixed to 6531.
 - Never show wholesale/cost prices on the site.
 - Retail power items (categories `strips`, `chargers`, `powerbank`; cat values `strip`, `chg`, `pbank`): owner (31-10-2026) said to use the HIGHER of the Amazon.eg price and the shop sticker price. Warranty for these is 1 year (owner, 31-10-2026), not 24 months. These products have no install button or steps (`RETAIL()` in index.html, `RETAIL_CATS` in build_pages.py).
 
