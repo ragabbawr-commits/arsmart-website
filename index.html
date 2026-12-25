@@ -1162,7 +1162,8 @@ function route(){
   const cur=$("catnav").querySelector("[aria-current]");cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
   setMenu(false);
   const anchor=["#offers","#categories","#services","#works","#about","#contact","#brandsec","#faq","#process"].includes(h)?$(h.slice(1)):null;
-  if(anchor)anchor.scrollIntoView(); else window.scrollTo(0,0);
+  clearInterval(window.__anc);
+  if(anchor){anchor.scrollIntoView();let n=0;const stop=()=>{clearInterval(window.__anc);["wheel","touchstart","keydown"].forEach(ev=>removeEventListener(ev,stop))};["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,stop,{passive:true}));window.__anc=setInterval(()=>{const r=anchor.getBoundingClientRect().top;if(Math.abs(r-110)>40)anchor.scrollIntoView();if(++n>20)stop()},120)} else window.scrollTo(0,0);
   bindBook();bindQuick();bindCalc();refreshCards();if(h==="#search"){const q=$("q");if(q){q.focus();const v=q.value;q.value="";q.value=v}}
 }
 const baseTitle=document.title;
