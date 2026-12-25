@@ -75,4 +75,4 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - Owner (16-12): all smart locks keep the 10% discount (SIB stays excluded, per 14-12).
 
 ## EZVIZ smart locks 22-12-2026
-- Added ezviz-3081 DL03, ezviz-3084 DL05, ezviz-3082 DL06, ezviz-3083 DL50FVS: catalog x1.15 rounded, "new":1, 10% lock discount applies.
+- Added ezviz-3081 DL03, ezviz-3084 DL05, ezviz-3082 DL06, ezviz-3083 DL50FVS: catalog x1.15 rounded, "new":1. Owner (26-12): NO discount on EZVIZ (DISC_ON excludes b==="EZVIZ").
