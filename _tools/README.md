@@ -78,5 +78,5 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - Added ezviz-3081 DL03, ezviz-3084 DL05, ezviz-3082 DL06, ezviz-3083 DL50FVS: catalog price EXACTLY (like SIB, owner 26-12), "new":1. Owner (26-12): NO discount on EZVIZ (DISC_ON excludes b==="EZVIZ").
 
 ## Policies (26-12-2026)
-- #warranty, #returns, #privacy are SPA routes (POL object in index.html). Footer links in index.html and static pages. Warranty/returns text is a draft from known facts (24 months incl. install; 1 year retail power items; 14-day return unused) — owner to review.
+- #warranty, #returns, #privacy are SPA routes (POL object in index.html). Footer links in index.html and static pages. Owner-approved 26-12: 24 months; misuse, breakage, water, electrical faults, other technicians void it; batteries no warranty; returns only within 14 days and only sealed/unopened/not installed. Prices exclude tax (shown on product page, cart, WhatsApp, footer).
 - i18n.js/i18n-en.js now ?v=3 (bump when the dictionary changes).

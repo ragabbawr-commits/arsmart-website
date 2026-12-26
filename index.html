@@ -463,7 +463,7 @@ footer .areas{line-height:1.9}
     <div><b style="color:var(--ink)">AR SMART</b> · م. رجب مفتاح · Eng. Ragab Moftah</div>
     <div>واتساب واتصال: <span class="ph">01144772044</span> · <span class="ph">01061503410</span></div>
     <div class="flinks">خدماتنا: <a href="services/cctv.html">كاميرات المراقبة</a> · <a href="services/smart-locks.html">الكوالين الذكية</a> · <a href="services/smart-home.html">السمارت هوم و KNX</a> · <a href="services/intercom.html">الإنتركم الصوتي والمرئي</a> · <a href="services/access-control.html">الأكسيس كنترول والحضور والانصراف</a> · <a href="services/networking.html">الشبكات والواي فاي</a> · <a href="services/sound-system.html">الساوند سيستم والسنترالات</a> · <a href="services/electronic-gates.html">البوابات الإلكترونية</a></div>
-    <div class="flinks">مواعيد العمل: السبت إلى الخميس (الجمعة إجازة) · <a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a> · <a href="mailto:arsmart1482023@gmail.com">arsmart1482023@gmail.com</a></div>
+    <div class="flinks">الأسعار غير شاملة الضريبة · مواعيد العمل: السبت إلى الخميس (الجمعة إجازة) · <a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a> · <a href="mailto:arsmart1482023@gmail.com">arsmart1482023@gmail.com</a></div>
  <div class="flinks"><a href="#warranty">سياسة الضمان</a> · <a href="#returns">الاستبدال والاسترجاع</a> · <a href="#privacy">سياسة الخصوصية</a></div>
  <div class="flinks">بنوصلك في: <a href="areas/el-shorouk.html">الشروق</a> · <a href="areas/new-cairo.html">التجمع الخامس</a> · <a href="areas/el-obour.html">العبور</a> · <a href="areas/badr.html">بدر</a> · <a href="areas/madinaty.html">مدينتي</a> · <a href="areas/al-rehab.html">الرحاب</a> · <a href="areas/katameya.html">القطامية</a> · <a href="areas/mokattam.html">المقطم</a> · <a href="areas/nasr-city.html">مدينة نصر</a> · <a href="areas/sodic-east.html">سوديك إيست</a> · <a href="areas/sodic-villette.html">سوديك فيليت</a> · <a href="areas/new-capital.html">العاصمة الإدارية</a> · <a href="areas/international-medical-center.html">المركز الطبي العالمي</a> · <a href="areas/sheikh-zayed.html">الشيخ زايد</a></div>
   </footer>
@@ -484,7 +484,7 @@ footer .areas{line-height:1.9}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetH">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="sheetH">طلبك</h3><button class="icon-btn" id="closeCart" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="lines"></div>
-    <div class="total" id="totalRow" hidden><span id="totalLbl">الإجمالي التقريبي</span><b id="totalVal"></b></div>
+    <div class="total" id="totalRow" hidden><span id="totalLbl">الإجمالي التقريبي (غير شامل الضريبة)</span><b id="totalVal"></b></div>
     <label>الاسم *<input id="cName" autocomplete="name" required></label>
     <label>رقم الموبايل *<input id="cPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required></label>
     <label>نوع المكان<select id="cPlace"><option>فيلا</option><option>شقة</option><option>شركة / مكتب</option><option>محل / معرض</option><option>مبنى / عمارة</option><option>مصنع / مخزن</option></select></label>
@@ -718,7 +718,7 @@ function card(p){
   const q=cart[p.id]||0;
   const pic=p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="ph">${ico(catOf(p).ic,1.2)}<span>${esc(p.m)}</span></div>`;
   const price=p.soon?`<div class="price soon">قريباً</div>`:p.p?`<div class="price">${was(p)}${fmt(p.p)} <small>ج.م</small></div>`:`<div class="price oos">نفذ المخزون</div>`;
-  const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}`:""}`;
+  const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}\n(الأسعار غير شاملة الضريبة)`:""}`;
   return `<article class="card"><a class="pic" href="#p-${p.id}" aria-label="${esc(p.n)}">${pic}<span class="tag">${esc(p.b)}</span>${p.p0?`<span class="dtag">خصم ${DP(p)}%</span>`:""}${p.new&&p.p?`<span class="ntag">جديد</span>`:""}</a>
   <div class="body"><h3><a href="#p-${p.id}">${esc(p.n)}</a></h3><div class="model">${esc(p.m)}${freqOf(p)?` · <b class="fq">${FREQ[freqOf(p)].replace(/ \(.*\)/,"")}</b>`:""}</div>${price}
   <div class="row">${p.p?`<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">اطلب الآن</a>
@@ -1071,8 +1071,8 @@ const pdStats=p=>RETAIL(p)?`<div class="stats"><div><b>سنة</b><small>ضمان
 function viewProduct(p){
   const c=catOf(p), b=brandOf(p);
   const pic=p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}">`:`<div class="ph">${ico(c?c.ic:"tag",1.2)}</div>`;
-  const price=p.soon?`<div class="pd-price soon" style="font-size:1.3rem">قريباً</div>`:p.p?`<div class="pd-price">${p.p0?`<span class="dbadge">خصم ${DP(p)}%</span> <s class="was">${fmt(p.p0)}</s> `:""}${fmt(p.p)} <small>ج.م</small></div>`:`<div class="pd-price oos" style="font-size:1.2rem">نفذ المخزون حالياً</div>`;
-  const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}`:""}`;
+  const price=p.soon?`<div class="pd-price soon" style="font-size:1.3rem">قريباً</div>`:p.p?`<div class="pd-price">${p.p0?`<span class="dbadge">خصم ${DP(p)}%</span> <s class="was">${fmt(p.p0)}</s> `:""}${fmt(p.p)} <small>ج.م</small><div style="font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400;margin-top:2px">الأسعار غير شاملة الضريبة</div></div>`:`<div class="pd-price oos" style="font-size:1.2rem">نفذ المخزون حالياً</div>`;
+  const msg=`السلام عليكم، عايز أطلب:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}${p.p?`\nالسعر: ${fmt(p.p)} ج.م${p.p0?` (بعد خصم ${DP(p)}%)`:""}\n(الأسعار غير شاملة الضريبة)`:""}`;
   const ask=`السلام عليكم، عايز أسأل عن:\n${p.n}\n${p.b} ${p.m}${p.c?`\nكود: ${p.c}`:""}`;
   const rows=[["الماركة",p.b],["الموديل",`<span class="mono">${esc(p.m)}</span>`],...(p.c?[["الكود",`<span class="mono">${esc(p.c)}</span>`]]:[]),...(p.t&&TYPES[p.t]?[["النوع",TYPES[p.t]]]:[]),...(p.h||[]).map(([k,v])=>[k,esc(v)])];
   const specs=(p.s||[]).length?`<ul class="feat"${EN?"":' style="direction:rtl;text-align:right;padding:0 18px 0 0"'}>${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
@@ -1183,7 +1183,7 @@ function cartMsg(){
   const name=$("cName").value.trim();
   const tot=Object.keys(cart).reduce((s,id)=>{const p=PRODUCTS.find(x=>x.id===id);return s+(p&&p.p||0)*cart[id]},0), ph=$("cPhone").value.trim();
   const note=$("cNote").value.trim();
-  return [`السلام عليكم، طلب جديد من موقع AR SMART — رقم الطلب: ${orderNo()}`,"",...lines,...(Object.keys(cart).some(id=>(PRODUCTS.find(x=>x.id===id)||{}).p0)?[`(الأسعار المعروضة بعد الخصم)`]:[])].concat(tot?[`الإجمالي التقريبي: ${fmt(tot)} ج.م`]:[],["",
+  return [`السلام عليكم، طلب جديد من موقع AR SMART — رقم الطلب: ${orderNo()}`,"",...lines,...(Object.keys(cart).some(id=>(PRODUCTS.find(x=>x.id===id)||{}).p0)?[`(الأسعار المعروضة بعد الخصم)`]:[])].concat(tot?[`الإجمالي التقريبي: ${fmt(tot)} ج.م`,`(الأسعار غير شاملة الضريبة)`]:[],["",
    ...(name?[`الاسم: ${name}`]:[]),...(ph?[`الموبايل: ${ph}`]:[]),`نوع المكان: ${$("cPlace").value}`,`المنطقة: ${$("cArea").value}`,...(note?[`العنوان / ملاحظات: ${note}`]:[]),`الطلب: ${$("cInst").value}`]).join("\n");
 }
 function renderCart(){
@@ -1277,12 +1277,13 @@ const POL={
 warranty:{t:"سياسة الضمان",b:[
 ["مدة الضمان","ضمان 24 شهر ضد عيوب الصناعة على الأجهزة اللي بنوردها ونركبها، والضمان بيشمل التركيب.","المشتركات والشواحن والباور بانك ضمانها سنة واحدة."],
 ["الضمان بيشمل","إصلاح أو استبدال الجهاز اللي فيه عيب صناعة.","زيارة الفني لو المشكلة من التركيب أو البرمجة اللي عملناها."],
-["الضمان مبيشملش","سوء الاستخدام أو الكسر أو دخول المياه للأجهزة الداخلية.","الأعطال اللي سببها الكهرباء، زي ارتفاع الجهد أو الانقطاع أو الصواعق.","فك الجهاز أو تعديله أو نقله أو تركيبه عن طريق حد غيرنا.","البطاريات والمستهلكات."],
+["حاجات بتخرج الجهاز برا الضمان","سوء الاستخدام.","الكسر.","دخول المية للجهاز.","أعطال الكهرباء، زي ارتفاع الجهد أو الصواعق.","لو الجهاز اتفك أو اتصلّح أو اتركّب عن طريق فني غيرنا."],
+["البطاريات","البطاريات ملهاش ضمان."],
 ["إزاي تطلب الضمان","ابعتلنا على الواتساب صورة الجهاز ووصف المشكلة وتاريخ التركيب، وهنحدد معاك معاد."]]},
 returns:{t:"سياسة الاستبدال والاسترجاع",b:[
-["خلال 14 يوم","تقدر تستبدل أو ترجّع المنتج خلال 14 يوم من الاستلام، بشرط يكون بحالته الأصلية وبكرتونته وكل مشتملاته ومن غير تركيب أو استخدام."],
-["بعد التركيب","المنتج اللي اتركب واشتغل بيدخل تحت الضمان، ومصاريف التركيب والبرمجة مبتترجعش."],
-["الطلبات الخاصة","المنتجات اللي بنطلبها مخصوص ليك بنتفق معاك على شروطها قبل الطلب."],
+["خلال 14 يوم","تقدر تستبدل أو ترجّع المنتج خلال 14 يوم من الاستلام."],
+["الشرط","المنتج يكون متبرشم زي ما هو في كرتونته، متفكش ومتركبش ومحصلوش أي حاجة."],
+["مبيترجعش","المنتج اللي اتفك من الكرتونة أو اتركب مبيترجعش ولا بيتبدل."],
 ["إزاي تطلب","ابعتلنا على الواتساب رقم الطلب أو صورة المنتج، وهنتفق على الاستبدال أو طريقة رد المبلغ."]]},
 privacy:{t:"سياسة الخصوصية",b:[
 ["مبنطلبش تسجيل","الموقع مفيهوش حسابات ولا بيطلب بيانات دفع."],
