@@ -148,7 +148,7 @@ def page(path, title, desc, body, ld=None, img="img/og-cover.jpg?v=2", crumb=Non
 <nav class="top"><a href="{up}#home">الرئيسية</a><a href="{up}#services">الخدمات</a><a href="{up}#works">أعمالنا</a><a class="keep" href="{up}#categories">المتجر</a><a href="{up}#calc">حاسبة الهارد</a><a class="keep" href="{up}#contact">اتصل بنا</a><button class="langb" type="button" data-noi18n onclick="setLang(EN?'ar':'en')" style="margin-inline-start:8px;background:none;border:1px solid #D4A63F;color:#E9BC4C;border-radius:9px;padding:4px 10px;font:700 13px/1.2 inherit;cursor:pointer"><script>document.write(window.EN?"عربي":"EN")</script></button></nav></div></header>
 <main class="w">{cr}{body}</main>
 <footer><div class="w cols"><div><b>AR SMART · م. رجب مفتاح</b>Eng. Ragab Moftah<br>توريد وتركيب وبرمجة أنظمة الأمان والتحكم الذكي<br>واتساب واتصال: <span class="mono">01144772044</span> · <span class="mono">01061503410</span><br>ضمان 24 شهر · معاينة مجانية</div>
-<div><b>معلومات</b><a href="{up}index.html#warranty">سياسة الضمان</a><br><a href="{up}index.html#returns">الاستبدال والاسترجاع</a><br><a href="{up}index.html#privacy">سياسة الخصوصية</a><br><a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a><br>مواعيد العمل: السبت إلى الخميس</div><div><b>خدماتنا</b>{svc_links}</div><div><b>المناطق اللي بنخدمها</b>{area_links}</div></div></footer>
+<div><b>معلومات</b><a href="{up}policies/warranty.html">سياسة الضمان</a><br><a href="{up}policies/returns.html">الاستبدال والاسترجاع</a><br><a href="{up}policies/privacy.html">سياسة الخصوصية</a><br><a href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a><br>مواعيد العمل: السبت إلى الخميس</div><div><b>خدماتنا</b>{svc_links}</div><div><b>المناطق اللي بنخدمها</b>{area_links}</div></div></footer>
 {FAB}<nav class="bnav"><a href="{up}#home">🏠<span>الرئيسية</span></a><a href="{up}#categories">🛒<span>المتجر</span></a><a href="tel:+201144772044">📞<span>اتصل</span></a><a class="wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">💬<span>واتساب</span></a></nav></body></html>"""
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -257,6 +257,15 @@ for p in P:
     cat = p.get("catName") or "المتجر"
     urls.append(page(f"p/{p['id']}.html", title, desc[:300], body, [ld], img=img or "img/og-cover.jpg?v=2", crumb=[("الرئيسية", ""), (cat, f"#c-{p.get('catId')}"), (p["m"], None)]))
 
+
+# صفحات السياسات (نفس نص POL اللي في index.html)
+import subprocess, re as _re
+_src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+_m = _re.search(r"const POL=(\{.*?\});\nconst viewPol", _src, _re.S)
+POL = json.loads(subprocess.run(["node", "-e", "process.stdout.write(JSON.stringify(" + _m.group(1) + "))"], capture_output=True, text=True, check=True).stdout)
+for _k, _x in POL.items():
+    _body = f'<h1>{e(_x["t"])}</h1>' + "".join(f'<h2>{e(h)}</h2><ul>' + "".join(f"<li>{e(i)}</li>" for i in l) + "</ul>" for h, *l in _x["b"]) + '<p style="color:var(--muted)">لأي استفسار: واتساب 01144772044 · 01061503410 · arsmart1482023@gmail.com</p>'
+    urls.append(page(f"policies/{_k}.html", _x["t"] + " | AR SMART", _x["t"] + " – AR SMART م. رجب مفتاح: " + " ".join(_x["b"][0][1:])[:200], _body, crumb=[("الرئيسية", ""), (_x["t"], None)]))
 os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
 open(os.path.join(ROOT, "assets", "site.css"), "w", encoding="utf-8").write(CSS)
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', f"  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><priority>1.0</priority></url>"]

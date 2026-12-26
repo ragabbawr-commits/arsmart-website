@@ -26,7 +26,7 @@ await p.evaluate(()=>{location.hash='#p-'+PRODUCTS.find(x=>x.p).id});await p.wai
 await p.evaluate(()=>{const b=document.querySelector('[data-add]');b&&b.click();document.getElementById('cartBtn').click();document.getElementById('menuBtn').click()});await p.waitForTimeout(200);await grab('cart/menu');
 await p.evaluate(()=>{const s=document.getElementById('sendWa');s&&s.click()});await p.waitForTimeout(100);await grab('cart-send');
 // static pages
-if(process.argv.includes('--static')){const g=require('fs').readdirSync(root+'/services').map(f=>'services/'+f).concat(fs.readdirSync(root+'/areas').map(f=>'areas/'+f)).concat(fs.readdirSync(root+'/p').map(f=>'p/'+f));
+if(process.argv.includes('--static')){const g=require('fs').readdirSync(root+'/services').map(f=>'services/'+f).concat(fs.readdirSync(root+'/areas').map(f=>'areas/'+f)).concat(fs.readdirSync(root+'/policies').map(f=>'policies/'+f)).concat(fs.readdirSync(root+'/p').map(f=>'p/'+f));
  for(const f of g){await p.goto('file://'+root+'/'+f);await p.waitForTimeout(40);await grab(f)}}
 const out=process.argv[2]||'/tmp/i18n_missing.json';
 fs.writeFileSync(out,JSON.stringify(found,null,0));
