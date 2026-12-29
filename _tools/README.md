@@ -80,3 +80,10 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 ## Policies (26-12-2026)
 - Policies: text lives in POL in index.html (SPA routes #warranty #returns #privacy); build_pages.py also writes static policies/*.html from it (footer links point there, in sitemap). Footer links in index.html and static pages. Owner-approved 26-12: 24 months; misuse, breakage, water, electrical faults, other technicians void it; batteries no warranty; returns only within 14 days and only sealed/unopened/not installed. Prices exclude tax (shown on product page, cart, WhatsApp, footer).
 - i18n.js/i18n-en.js now ?v=3 (bump when the dictionary changes).
+
+## Master Team price list Q1 2027 (29-12-2026)
+- Owner: all Master Team (sound) prices = the PDF price EXACTLY, no +15%, no discount (sound is never discounted; DISC_ON is locks only).
+- 87 prices updated; "Soon" rows = p:0 (hidden): 4100, PJ-510P, RK-630, BA-220X, 225XN, BA-420X, BA-425, BA-425Z2B, BA-425VR, B7-825ADT, LBM-120W2, WM-433, VC-50M, speaker cable. Restored: 206LM, 206LMT, 606LM, LC-100C, LC-100D.
+- 20 new items ("new":1): black versions of 606LML/206LM/206LMT/606LMT/606LM/810LMT/SH019/WA214T/ITA-425/ITA-425TZ/ITA-425TU/VG-10/VG-30, white 610C and WA614, CB-620V2, ROCK-10S, LBM-180W2, WM-743, conference main unit (mt-mt-conf-main).
+- Colour is decided from the PDF picture, not the text (the PDF text says BLACK for the white WA614, BA-425TC and BA-425ADT); those two amps have no colour in the name.
+- Images re-cut from the PDF (wrong colour on wa614-b; header band on ts-30b; lines/old shots on 118, 118t, 606, sh0001, wa615-b, ba-225d-b, ba-425d-b, lc-100c). mt-mt-hg-510p-w is not in the new list (stays p:0).
