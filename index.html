@@ -1178,7 +1178,7 @@ function viewBook(){
 }
 function menuLinks(cur){
   const a=(h,ic,t)=>`<a href="${h}"${cur===h?' aria-current="page"':""}>${ico(ic)}${t}</a>`;
-  return a("#home","home","الرئيسية")+(OFFERS.length?a("#offers-all","star","🔥 العروض"):"")+a("#services","grid","الخدمات")+a("#works","photo","أعمالنا")+a("#about","star","مين إحنا")+a("#faq","search","أسئلة شائعة")+a("#calc","rec","حاسبة الهارد")+a("#contact","cal","اطلب معاينة مجانية")
+  return a("#home","home","الرئيسية")+(OFFERS.length?a("#offers-all","star","🔥 العروض"):"")+a("#services","grid","الخدمات")+a("#works","photo","أعمالنا")+a("#projects","grid","دراسات حالة")+a("#about","star","مين إحنا")+a("#faq","search","أسئلة شائعة")+a("#calc","rec","حاسبة الهارد")+a("#contact","cal","اطلب معاينة مجانية")
    +`<div class="sep"></div><div class="label">الأقسام</div>`+CATS.map(c=>a("#c-"+c.id,c.ic,c.name)+(c.id==="locks"&&PRODUCTS.some(x=>x.t==="glass"&&LIVE(x))?a("#c-locks/glass","lock","سمارت لوك سيكوريت (أبواب زجاج)"):"")).join("")
    +`<div class="sep"></div>`+a("#brands","tag","الماركات")
    +`<a class="wa-link" href="https://wa.me/${WA}" target="_blank" rel="noopener">${ico("int")}تواصل على الواتساب</a>`;
