@@ -87,3 +87,7 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - 20 new items ("new":1): black versions of 606LML/206LM/206LMT/606LMT/606LM/810LMT/SH019/WA214T/ITA-425/ITA-425TZ/ITA-425TU/VG-10/VG-30, white 610C and WA614, CB-620V2, ROCK-10S, LBM-180W2, WM-743, conference main unit (mt-mt-conf-main).
 - Colour is decided from the PDF picture, not the text (the PDF text says BLACK for the white WA614, BA-425TC and BA-425ADT); those two amps have no colour in the name.
 - Images re-cut from the PDF (wrong colour on wa614-b; header band on ts-30b; lines/old shots on 118, 118t, 606, sh0001, wa615-b, ba-225d-b, ba-425d-b, lc-100c). mt-mt-hg-510p-w is not in the new list (stays p:0).
+
+## Offers 30-12-2026
+- New first offer "mk": Makayuron face + palm-vein lock, 13,999 supply+install (owner confirmed 13,999), banner img/off/web-mk.jpg (built from his product photo, Cairo font).
+- Panda offer now 12,999 supply+install; price on web-panda.jpg re-drawn (v=5).

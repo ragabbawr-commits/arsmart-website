@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=4"></script>
+<script src="i18n.js?v=5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -837,10 +837,13 @@ const quickForm=()=>`<form class="panel form" id="quickForm" novalidate>
 
 /* ===== العروض: لإضافة عرض جديد ضيف عنصر في OFFERS ===== */
 const OFFERS=[
- {id:"panda",tag:"عرض حصري",title:"قفل باندا الاحترافي PANDA Smart Lock",sub:"الكالون الغني عن التعريف: بصمة الإصبع، بصمة الوجه 3D، ميداليات IC، باسورد دائم، كود مؤقت للضيوف، ومفتاح طوارئ. ومع أبلكيشن Tuya Smart لما حد يرن الجرس تكلمه ويكلمك صوت وصورة لمدة 55 ثانية وتفتحله من الموبايل من أي مكان.",banner:"img/off/web-panda.jpg?v=4",
+ {id:"mk",tag:"جديد",title:"كالون Makayuron بالوش وبصمة الكف",sub:"كالون ذكي بيفتحلك بنظرة أو بموجة إيد من غير لمس: بصمة الوش 3D، بصمة كف الإيد (Palm Vein)، بصمة الإصبع، باسورد، كارت IC، كود مؤقت للضيوف، ومفتاح طوارئ. فيه شاشة جوه البيت تشوف عليها مين على الباب، وتنبيه لو حد غريب واقف قدام الباب، وتفتح من الموبايل بأبلكيشن Tuya. بطارية ليثيوم 5000 مللي أمبير مع شحن طوارئ Type-C، ويستوعب لحد 300 مستخدم.",banner:"img/off/web-mk.jpg?v=1",
+  items:[],shots:[],perks:["شامل التوريد والتركيب","ضمان سنتين","بصمة وجه 3D + بصمة كف الإيد","شاشة داخلية + فتح من الموبايل بأبلكيشن Tuya"],note:"شامل التوريد والتركيب — أسعار الكوالين في المتجر توريد فقط",
+  price:13999},
+ {id:"panda",tag:"عرض حصري",title:"قفل باندا الاحترافي PANDA Smart Lock",sub:"الكالون الغني عن التعريف: بصمة الإصبع، بصمة الوجه 3D، ميداليات IC، باسورد دائم، كود مؤقت للضيوف، ومفتاح طوارئ. ومع أبلكيشن Tuya Smart لما حد يرن الجرس تكلمه ويكلمك صوت وصورة لمدة 55 ثانية وتفتحله من الموبايل من أي مكان.",banner:"img/off/web-panda.jpg?v=5",
   items:[],
   shots:[],perks:["شامل التوريد والتركيب","ضمان سنتين","بصمة وجه 3D + بصمة إصبع","فتح من الموبايل بأبلكيشن Tuya"],note:"شامل التوريد والتركيب — أسعار الكوالين في المتجر توريد فقط",
-  price:13999},
+  price:12999},
  {id:"r8",hide:1,tag:"عرض حصري",title:"كالون Lezn R8 بالوجه 3D والكاميرا",sub:"كالون ذكي بشاشة وكاميرا على الباب: بصمة الوجه 3D، بصمة الإصبع، باسورد، كارت، ومفتاح طوارئ. فيديو مباشر وكلام صوت وصورة 55 ثانية مع اللي واقف على الباب، ورؤية ليلية ملونة، وتفتح من الموبايل بتطبيق Tuya / Smart Life.",banner:"img/off/web-r8.jpg?v=3",
   items:[],shots:[],perks:["شامل التوريد والتركيب","ضمان سنتين","بصمة وجه 3D + كاميرا وشاشة","فتح من الموبايل بأبلكيشن Tuya"],note:"شامل التوريد والتركيب — أسعار الكوالين في المتجر توريد فقط",
   price:15700},
@@ -881,7 +884,7 @@ const offerCard=o=>`<article class="offer" id="offer-${o.id}"><a class="off-ban"
  ${o.items.length?`<h4>محتويات الباقة</h4><ul class="off-items">${o.items.map(([im,q,t])=>`<li><img src="img/off/${im}.jpg" alt="${t}" loading="lazy"><b>${q}</b><span data-q="${q}">${t}</span></li>`).join("")}</ul>`:""}
  ${(o.shots||OFF_SHOTS).length?`<h4>صورة حقيقية من كاميرات ركّبناها</h4><div class="off-shots">${(o.shots||OFF_SHOTS).map(([l,i])=>`<a href="${i}" target="_blank" rel="noopener"><img src="${i.replace("img/w/","img/w/t/")}" alt="${l}" loading="lazy"><span>${l==="ليل"?"🌙":"☀️"} ${l}</span></a>`).join("")}</div>`:""}
  <ul class="off-perks">${(o.perks||["ضمان 24 شهر","مشاهدة من الموبايل"]).map(x=>`<li>✔ ${x}</li>`).join("")}</ul>
- <div class="off-foot"><div><div class="off-price">${o.price0?`<s class="was">${fmt(o.price0)}</s> `:""}${fmt(o.price)} <small>ج.م</small></div><div class="off-note">${o.note||"سعر بيع • بدون تركيب"}</div>${["panda","r8","d01","fp","lock"].includes(o.id)?`<div class="off-note">البطاريات مش داخلة في الضمان (مستهلكات)</div>`:""}</div><a class="btn gold" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عايز عرض: ${o.title}\n${o.items.map(i=>`- ${i[1]} × ${i[2]}`).join("\n")}\nالسعر: ${fmt(o.price)} ج.م`)}">احجز العرض على الواتساب</a></div></div></article>`;
+ <div class="off-foot"><div><div class="off-price">${o.price0?`<s class="was">${fmt(o.price0)}</s> `:""}${fmt(o.price)} <small>ج.م</small></div><div class="off-note">${o.note||"سعر بيع • بدون تركيب"}</div>${["mk","panda","r8","d01","fp","lock"].includes(o.id)?`<div class="off-note">البطاريات مش داخلة في الضمان (مستهلكات)</div>`:""}</div><a class="btn gold" target="_blank" rel="noopener" href="${wa(`السلام عليكم، عايز عرض: ${o.title}\n${o.items.map(i=>`- ${i[1]} × ${i[2]}`).join("\n")}\nالسعر: ${fmt(o.price)} ج.م`)}">احجز العرض على الواتساب</a></div></div></article>`;
 const offersSec=()=>OFFERS.length?`<section class="sec" id="offers"><div class="sec-h"><h2>🔥 العروض</h2>${OFFERS.length>1?`<a href="#offers-all">كل العروض ←</a>`:""}</div><div class="offers">${OFFERS.map(offerCard).join("")}</div>${OFFERS.length>1?`<p class="offers-hint">← اسحب لتشوف باقي العروض (${OFFERS.length}) →</p>`:""}</section>`:"";
 const HERO_BG=["img/w/hero1.jpg","img/w/villa-imou-garden.jpg","img/w/rack-patch-48.jpg"];
 function viewHome(){
