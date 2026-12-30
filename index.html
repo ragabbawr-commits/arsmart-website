@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -499,7 +499,7 @@ footer .areas{line-height:1.9}
   </div>
 </div>
 
-<script src="catalog.js?v=42"></script>
+<script src="catalog.js?v=43"></script>
 <script>
 (function(){const b=document.getElementById("langBtn");if(b&&window.EN){b.textContent="عربي";b.setAttribute("aria-label","اللغة العربية");b.setAttribute("lang","ar");const n=document.getElementById("lbN"),p=document.getElementById("lbP");if(n&&p){n.textContent="›";p.textContent="‹"}}})();
 const WA="201144772044";
@@ -618,7 +618,7 @@ PRODUCTS.push(...(window.CATALOG||[]));
 /* ===== خصم الكوالين الذكية بس: غيّر الرقم (0 = مفيش خصم) ===== */
 const DISC=10;
 const dp=v=>v<200?Math.round(v*(100-DISC)/100):Math.round(v*(100-DISC)/100/5)*5;
-const DISC_ON=x=>x.cat==="lock"&&x.t!=="elock"&&x.b!=="SIB"&&x.b!=="EZVIZ";
+const DISC_ON=x=>x.cat==="lock"&&x.t!=="elock"&&x.b!=="SIB"&&x.b!=="EZVIZ"&&x.b!=="Makayuron";
 if(DISC)PRODUCTS.forEach(x=>{if(x.p&&!x.p0&&DISC_ON(x)){x.p0=x.p;x.p=dp(x.p)}});
 const DP=x=>x.p0?Math.round(100-100*x.p/x.p0):0;
 const was=(p,cls)=>p.p0?`<s class="${cls||"was"}">${fmt(p.p0)}</s>`:"";
@@ -643,7 +643,7 @@ const CATS=[
 const BRANDS=[
  {id:"hikvision",c:"#E1251B",bg:"#000",logo:"",en:"Hikvision",ar:"هيكفيجن",k:["hikvision"]},{id:"dahua",c:"#3C86E8",bg:"#0A1A33",logo:"",en:"Dahua",ar:"داهوا",k:["dahua"]},
  {id:"tiandy",c:"#3B95E6",bg:"#081A2E",logo:"",en:"Tiandy",ar:"تياندي",k:["tiandy"]},{id:"uniview",c:"#3D9BE9",bg:"#061A2C",logo:"",en:"Uniview",ar:"يونيفيو",k:["uniview"]},
- {id:"imou",c:"#FFC20E",bg:"#000",logo:"",en:"Imou",ar:"إيمو",k:["imou"]},{id:"ezviz",c:"#FFFFFF",bg:"#000",logo:"",en:"EZVIZ",ar:"إيزفيز",k:["ezviz"]},
+ {id:"imou",c:"#FFC20E",bg:"#000",logo:"",en:"Imou",ar:"إيمو",k:["imou"]},{id:"ezviz",c:"#FFFFFF",bg:"#000",logo:"",en:"EZVIZ",ar:"إيزفيز",k:["ezviz"]},{id:"makayuron",c:"#5AB4FF",bg:"#05101C",logo:"",en:"Makayuron",ar:"ماكايورون",k:["makayuron"]},
  {id:"tapo",c:"#2BB673",bg:"#06231A",logo:"",en:"Tapo",ar:"تابو",k:["tapo"]},{id:"ruijie",c:"#FF3341",bg:"#1A0306",logo:"",en:"Ruijie · Reyee",ar:"رويجي · ريي",k:["ruijie","reyee"]},
  {id:"tplink",c:"#4ACBD6",bg:"#0B2226",logo:"",en:"TP-Link",ar:"تي بي لينك",k:["tp-link"]},{id:"tenda",c:"#F26B21",bg:"#2A1206",logo:"",en:"Tenda",ar:"تندا",k:["tenda"]},
  {id:"mercusys",c:"#00A0E9",bg:"#03202C",logo:"",en:"Mercusys",ar:"ميركسس",k:["mercusys"]},{id:"unifi",c:"#3B8CFF",bg:"#020F24",logo:"",en:"UniFi",ar:"يونيفاي",k:["unifi","ubiquiti"]},

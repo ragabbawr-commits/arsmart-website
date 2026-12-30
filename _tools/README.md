@@ -91,3 +91,4 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 ## Offers 30-12-2026
 - New first offer "mk": Makayuron face + palm-vein lock, 13,999 supply+install (owner confirmed 13,999), banner img/off/web-mk.jpg (built from his product photo, Cairo font).
 - Panda offer now 12,999 supply+install; price on web-panda.jpg re-drawn (v=5).
+- Makayuron lock added to the store (mk-face-palm, t face, 13,999 SUPPLY, owner price as-is, no 10%: Makayuron excluded in DISC_ON like SIB/EZVIZ). Brand chip "Makayuron" added to BRANDS.
