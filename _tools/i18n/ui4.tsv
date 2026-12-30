@@ -147,3 +147,43 @@ Card / تاج	Card / Tag
 كالون ذكي بيفتحلك بنظرة أو بموجة إيد من غير لمس: بصمة الوش 3D، بصمة كف الإيد (Palm Vein)، بصمة الإصبع، باسورد، كارت IC، كود مؤقت للضيوف، ومفتاح طوارئ. فيه شاشة جوه البيت تشوف عليها مين على الباب، وتنبيه لو حد غريب واقف قدام الباب، وتفتح من الموبايل بأبلكيشن Tuya. بطارية ليثيوم 5000 مللي أمبير مع شحن طوارئ Type-C، ويستوعب لحد 300 مستخدم.	A smart lock that opens with a glance or a wave of your hand, touch-free: 3D face recognition, palm vein, fingerprint, passcode, IC card, temporary guest codes and an emergency key. An indoor screen shows who is at the door, it alerts you when a stranger lingers outside, and you can open it from your phone with the Tuya app. 5000mAh lithium battery with Type-C emergency charging, up to 300 users.
 بصمة وجه 3D + بصمة كف الإيد	3D face + palm vein
 شاشة داخلية + فتح من الموبايل بأبلكيشن Tuya	Indoor screen + unlock from your phone (Tuya app)
+تأسيس وكابل تراي	Conduit & cable trays
+توريد كاميرات Hikvision TandemVu PTZ وسويتشات Ruijie Reyee PoE لمشروع فندقي	Hikvision TandemVu PTZ cameras and Ruijie Reyee PoE switches supplied for a hotel project
+شاشة غرفة التحكم بتعرض كاميرات الموقع الداخلية والخارجية	Control room video wall showing the site's indoor and outdoor cameras
+مراقبة ليلية من غرفة التحكم جنب لوحة إنذار الموقع	Night monitoring from the control room, beside the site alarm panel
+شاشتين مراقبة ببرنامج iVMS-4200 للكاميرات الداخلية والخارجية	Two monitoring screens on iVMS-4200 for indoor and outdoor cameras
+كاميرا PTZ وكاميرات بولت على عمود في محيط المشروع	PTZ and bullet cameras on a pole around the project perimeter
+مكة المكرمة	Makkah
+راك شبكة بباتش بانل وكابلات Cat6 مربوطة بانتظام	Network rack with patch panels and neatly bundled Cat6 cables
+مسار كابلات الشبكة على جنب الراك	Network cable route along the side of the rack
+تنظيم كابلات الشبكة جوه راك حائط	Network cable management inside a wall rack
+كابلات الشبكة نازلة من الأرضية المرفوعة للراك	Network cables rising from the raised floor into the rack
+تأسيس مواسير بعلب توزيع منتظمة في السقف	Ceiling conduit installation with evenly spaced junction boxes
+مسارات مواسير متوازية بعلب تجميع	Parallel conduit runs with junction boxes
+مواسير مرتبة نازلة على مجرى الكابلات	Neat conduits dropping into the cable trunking
+حوامل كابلات مجلفنة (كابل تراي) على واجهة مبنى	Galvanized cable trays on a building facade
+كابل تراي مجلفن على حائط بزوايا مضبوطة	Galvanized cable tray on a wall with precise bends
+منظومة مراقبة IP بـ 200 كاميرا	200-camera IP surveillance
+مبنى تجاري من 4 أدوار: تسجيل مركزي على 8 أجهزة NVR، وسويتشات Cisco PoE في كل دور على سويتش رئيسي Huawei S220S.	4-floor commercial building: recording centralized on 8 NVRs, with Cisco PoE switches on every floor aggregated on a Huawei S220S core switch.
+BOLD ROUTES — المقاول الرئيسي	BOLD ROUTES — main contractor
+كهرباء البدروم، وكاميرات من الدور الأرضي للتالت، وتوريد وتركيب الأكسيس كنترول. المشروع اتسلّم في نوفمبر 2026.	Basement electrical works, CCTV from the ground to the 3rd floor, and access control supply and installation. Handed over in November 2026.
+التحكم في الغرف بنظام KNX	KNX room control
+منظومة EAE KNX: مزوّد طاقة PS640، ووحدة تحكم RC2018، وشاشة لمس Miola مقاس 10.1 بوصة — تجهيز وتركيب واختبار.	EAE KNX set: PS640 power supply, RC2018 room control unit and a 10.1-inch Miola touch panel — prepared, installed and tested.
+ميلينيوم الراجحي — مكة المكرمة	Millennium Al Rajhi — Makkah
+كاميرات Hikvision TandemVu ColorVu PTZ على أعمدة، وشبكة Ruijie Reyee PoE بسويتشات RG‑ES220GS‑P و RG‑ES205GC‑P، وغرفة تحكم متعددة الشاشات على iVMS‑4200.	Hikvision TandemVu ColorVu PTZ cameras on poles, a Ruijie Reyee PoE network with RG‑ES220GS‑P and RG‑ES205GC‑P switches, and a multi-screen control room on iVMS‑4200.
+دراسات حالة من شغلنا	Case studies
+دراسات حالة	Case studies
+نماذج مختارة وموثقة — سجلنا الفعلي فيه مشروعات سكنية وتجارية وفندقية كتير تانية في مصر والسعودية.	Selected documented highlights — our full track record spans numerous additional residential, commercial, and hospitality deployments across Egypt and Saudi Arabia.
+البنية التحتية والتأسيس	Infrastructure & cabling
+كل صور التأسيس ←	All infrastructure photos →
+رواكات الشبكة	Network racks
+كابلات منظّمة مرتبة ومربوطة جوه الراك	Dressed and bundled structured cabling inside the rack
+تأسيس المواسير والعلب	Conduit and boxes
+مسارات مواسير منتظمة بعلب توزيع موحّدة	Even conduit runs with matched junction boxes
+مسارات الكابلات	Galvanized cable trays
+كابل تراي مجلفن على الواجهات والحوائط	Galvanized cable trays on facades and walls
+الملف التعريفي للشركة	Company profile
+نسخة PDF كاملة بدراسات الحالة والعملاء والضمان	Full PDF with case studies, clients and warranty
+تحميل النسخة العربية	Download Arabic PDF
+3 سنين في مشروعات الفنادق والضيافة في مكة المكرمة (سلسلة فنادق الأيام إيليت، فنادق زوار البيت، ميلينيوم الراجحي / النسيم)، وشغل مستمر في السوق المصري قبلها ومن بعد الرجوع	3 years on hotel and hospitality projects in Makkah (Alayam Elite Hotels, Zuwar Al Bait Hotels, Millennium Al Rajhi / Al Naseem), plus continuous work in the Egyptian market before and since returning
+البريد الإلكتروني 2	Email 2

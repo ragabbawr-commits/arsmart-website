@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AR SMART | كاميرات مراقبة وكوالين ذكية وسمارت هوم - م. رجب مفتاح</title>
 <meta name="description" content="AR SMART م. رجب مفتاح، تيم متخصص في الأنظمة الأمنية والذكية المتكاملة: كاميرات مراقبة Hikvision هيكفيجن، Dahua داهوا، EZVIZ إزفيز، Imou إيمو، كوالين ذكية، سمارت هوم، إنتركم صوتي ومرئي، أكسيس كنترول، شبكات Ruijie، ساوند سيستم. الشروق والتجمع ومدينتي والشيخ زايد. 01144772044">
@@ -385,6 +385,24 @@ html.en .mq .mq-track{animation-name:mqen}
 .svc b{font-family:var(--display);font-size:1.02rem;color:#fff}
 .svc small{color:var(--muted);font-size:.86rem;line-height:1.7}
 .about p{line-height:1.9}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:980px){.cases{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cases{grid-template-columns:1fr}}
+.case-c{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,var(--surface),var(--bg2));display:grid;grid-template-rows:auto 1fr}
+.case-c img,.case-ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+.case-c img.fit{object-fit:contain;background:#fff;padding:14px;box-sizing:border-box}
+.case-ph{display:grid;place-items:center;align-content:center;justify-content:center;background:#15110C}.case-c .case-ph{display:flex;align-items:center;justify-content:center;height:auto}.case-ph b{color:var(--gold);font-size:22px;letter-spacing:3px}
+.case-c>div{padding:12px 14px;display:grid;gap:6px;align-content:start}
+.case-c small{color:var(--gold);font-weight:700}.case-c b{line-height:1.4}.case-c p{margin:0;color:var(--muted);font-size:.92em;line-height:1.7}
+.case-note{color:var(--muted);font-size:.9em;margin:12px 2px 0}
+.infra-c{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.infra-c{grid-template-columns:1fr}}
+.infra-c figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.infra-c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.infra-c figcaption{padding:10px 14px;display:grid;gap:4px}.infra-c small{color:var(--muted)}
+.prof-dl{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.prof-dl>div:first-child{display:grid;gap:4px}.prof-dl small{color:var(--muted)}
+
 .ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .ticks li::before{content:"✓ ";color:var(--gold);font-weight:700}
 .areas{display:grid;gap:10px;margin-top:6px}.areas b{color:var(--gold2)}.areas div{display:flex;flex-wrap:wrap;gap:6px}.areas span{padding:5px 12px;border-radius:999px;border:1px solid rgba(212,166,63,.35);background:rgba(212,166,63,.08);font-size:.85rem}
@@ -447,7 +465,7 @@ footer .areas{line-height:1.9}
 <div class="wrap" dir="rtl" lang="ar">
   <header class="top"><div class="in">
     <a class="brand" href="#home" aria-label="AR SMART الرئيسية"><img src="img/logo-192.png?v=2" alt="" width="40" height="40"><b class="bname">AR<em> SMART</em></b></a>
-    <nav class="toplinks" aria-label="روابط سريعة"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#categories">المتجر</a><a href="#brands">الماركات</a><a href="#about">مين إحنا</a><a href="#contact">اتصل بنا</a></nav>
+    <nav class="toplinks" aria-label="روابط سريعة"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#projects">دراسات حالة</a><a href="#categories">المتجر</a><a href="#brands">الماركات</a><a href="#about">مين إحنا</a><a href="#contact">اتصل بنا</a></nav>
     <div class="top-acts">
       <button class="icon-btn lang-btn" id="langBtn" type="button" data-noi18n onclick="setLang(EN?'ar':'en')" aria-label="English" lang="en">EN</button>
       <a class="icon-btn" href="#search" aria-label="بحث في المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></a>
@@ -733,9 +751,23 @@ const BRANDS_LIVE=()=>BRANDS.filter(b=>inBrand(b).length);
 const brandGrid=()=>`<div class="bgrid">${[...BRANDS_LIVE().filter(b=>b.logo),...BRANDS_LIVE().filter(b=>!b.logo)].map(b=>`<a href="#b-${b.id}" style="--c:${b.c}">${b.logo?`<img src="${b.logo}" alt="${b.en}" loading="lazy">`:`<b>${b.en}</b>`}${EN?"":`<small>${b.ar}</small>`}</a>`).join("")}</div>`;
 const brandMarquee=()=>`<div class="mq" role="region" aria-label="الماركات"><div class="brands mq-track">${BRANDS_LIVE().map(b=>bItem(b)).join("")}${BRANDS_LIVE().map(b=>bItem(b,null,1)).join("")}</div></div>`;
 /* معرض الأعمال: ضيف صورة في img/w/ وسطر هنا — k = نوع الشغل */
-const WK={cam:"كاميرات",lock:"كوالين ذكية",home:"سمارت هوم",int:"إنتركم",acc:"أكسيس كنترول",net:"شبكات وراكات",sound:"ساوند وسنترالات",gate:"بوابات",elec:"لوحات كهرباء"};
+const WK={cam:"كاميرات",lock:"كوالين ذكية",home:"سمارت هوم",int:"إنتركم",acc:"أكسيس كنترول",net:"شبكات وراكات",infra:"تأسيس وكابل تراي",sound:"ساوند وسنترالات",gate:"بوابات",elec:"لوحات كهرباء"};
 const WORKS=[
  // {img:"img/w/اسم-الصورة.jpg",k:"cam",t:"وصف الشغل",place:"المكان (اختياري)"}  — والنسخة الصغيرة في img/w/t/
+ {img:"img/w/mak-supply.jpg",k:"cam",t:"توريد كاميرات Hikvision TandemVu PTZ وسويتشات Ruijie Reyee PoE لمشروع فندقي",place:"مكة المكرمة"},
+ {img:"img/w/mak-wall-day.jpg",k:"cam",t:"شاشة غرفة التحكم بتعرض كاميرات الموقع الداخلية والخارجية",place:"مكة المكرمة"},
+ {img:"img/w/mak-wall-night.jpg",k:"cam",t:"مراقبة ليلية من غرفة التحكم جنب لوحة إنذار الموقع",place:"مكة المكرمة"},
+ {img:"img/w/mak-control-screens.jpg",k:"cam",t:"شاشتين مراقبة ببرنامج iVMS-4200 للكاميرات الداخلية والخارجية",place:"مكة المكرمة"},
+ {img:"img/w/mak-ptz-pole.jpg",k:"cam",t:"كاميرا PTZ وكاميرات بولت على عمود في محيط المشروع",place:"مكة المكرمة"},
+ {img:"img/w/rack-patch-blue.jpg",k:"net",t:"راك شبكة بباتش بانل وكابلات Cat6 مربوطة بانتظام"},
+ {img:"img/w/rack-blue-bundle.jpg",k:"net",t:"مسار كابلات الشبكة على جنب الراك"},
+ {img:"img/w/rack-orange.jpg",k:"net",t:"تنظيم كابلات الشبكة جوه راك حائط"},
+ {img:"img/w/rack-floor-loops.jpg",k:"net",t:"كابلات الشبكة نازلة من الأرضية المرفوعة للراك"},
+ {img:"img/w/conduit-boxes.jpg",k:"infra",t:"تأسيس مواسير بعلب توزيع منتظمة في السقف"},
+ {img:"img/w/conduit-ceiling.jpg",k:"infra",t:"مسارات مواسير متوازية بعلب تجميع"},
+ {img:"img/w/conduit-runs.jpg",k:"infra",t:"مواسير مرتبة نازلة على مجرى الكابلات"},
+ {img:"img/w/cable-tray-facade.jpg",k:"infra",t:"حوامل كابلات مجلفنة (كابل تراي) على واجهة مبنى"},
+ {img:"img/w/cable-tray-wall.jpg",k:"infra",t:"كابل تراي مجلفن على حائط بزوايا مضبوطة"},
  {img:"img/w/tiandy-shop-1.jpg",k:"cam",t:"كاميرا Tiandy بإضاءة مزدوجة (ألوان بالليل) على مدخل محل"},
 {img:"img/w/tiandy-shop-2.jpg",k:"cam",t:"كاميرا Tiandy في زاوية المدخل بتغطي الواجهة كلها"},
 {img:"img/w/tiandy-shop-3.jpg",k:"cam",t:"كاميرا Tiandy دوم في سقف المحل"},
@@ -815,6 +847,18 @@ const worksFor=(k,n=4)=>{const l=k?WORKS.filter(w=>w.k===k):[];if(!l.length)retu
 
 const worksGrid=()=>{const l=WORKS.filter(w=>wfilt==="all"||w.k===wfilt);return `<div class="works">${l.slice(0,wlim).map(w=>`<button class="work" type="button" data-lb="${WORKS.indexOf(w)}"${wfilt!=="all"?` data-lbk="${wfilt}"`:""}><img src="${esc(w.img.replace("img/w/","img/w/t/"))}" alt="${esc(w.t)}" loading="lazy"><span><b>${esc(w.t)}</b><small>${esc(w.place||WK[w.k]||"")}</small></span></button>`).join("")}</div>${l.length>wlim?`<div class="more"><button class="btn ghost" type="button" data-wmore>شوف كل الأعمال (${l.length})</button></div>`:""}`};
 const SOCIAL=`<div class="ctas"><a class="btn gold" href="https://www.tiktok.com/@ragabmoftah1" target="_blank" rel="noopener">${ico("play")}فيديوهات شغلنا على تيك توك</a><a class="btn ghost" href="https://www.youtube.com/@ragabmoftah1" target="_blank" rel="noopener">${ico("play")}قناتنا على يوتيوب</a></div>`;
+const CASES=[
+ {n:"01",img:"img/w/cisco-stack.jpg",t:"منظومة مراقبة IP بـ 200 كاميرا",d:"مبنى تجاري من 4 أدوار: تسجيل مركزي على 8 أجهزة NVR، وسويتشات Cisco PoE في كل دور على سويتش رئيسي Huawei S220S."},
+ {n:"02",img:"img/cl/boldroutes.jpg",fit:1,t:"BOLD ROUTES — المقاول الرئيسي",d:"كهرباء البدروم، وكاميرات من الدور الأرضي للتالت، وتوريد وتركيب الأكسيس كنترول. المشروع اتسلّم في نوفمبر 2026."},
+ {n:"03",t:"التحكم في الغرف بنظام KNX",d:"منظومة EAE KNX: مزوّد طاقة PS640، ووحدة تحكم RC2018، وشاشة لمس Miola مقاس 10.1 بوصة — تجهيز وتركيب واختبار."},
+ {n:"04",img:"img/w/mak-supply.jpg",t:"ميلينيوم الراجحي — مكة المكرمة",d:"كاميرات Hikvision TandemVu ColorVu PTZ على أعمدة، وشبكة Ruijie Reyee PoE بسويتشات RG‑ES220GS‑P و RG‑ES205GC‑P، وغرفة تحكم متعددة الشاشات على iVMS‑4200."}];
+const INFRA=[["img/w/rack-cable-mgmt.jpg","رواكات الشبكة","كابلات منظّمة مرتبة ومربوطة جوه الراك"],["img/w/conduit-boxes.jpg","تأسيس المواسير والعلب","مسارات مواسير منتظمة بعلب توزيع موحّدة"],["img/w/cable-tray-facade.jpg","مسارات الكابلات","كابل تراي مجلفن على الواجهات والحوائط"]];
+const projectsSec=()=>`<section class="sec" id="projects"><div class="sec-h"><h2>دراسات حالة من شغلنا</h2></div>
+<div class="cases">${CASES.map(c=>`<article class="case-c">${c.img?`<img src="${c.img.replace("img/w/","img/w/t/")}" alt="${esc(c.t)}" loading="lazy"${c.fit?' class="fit"':""}>`:`<div class="case-ph"><b>EAE KNX</b></div>`}<div><small>${L("دراسة حالة","Case study")} ${c.n}</small><b>${c.t}</b><p>${c.d}</p></div></article>`).join("")}</div>
+<p class="case-note">نماذج مختارة وموثقة — سجلنا الفعلي فيه مشروعات سكنية وتجارية وفندقية كتير تانية في مصر والسعودية.</p>
+<div class="sec-h" style="margin-top:22px"><h2>البنية التحتية والتأسيس</h2><a href="#works/infra">كل صور التأسيس ←</a></div>
+<div class="infra-c">${INFRA.map(([i,t,d])=>`<figure><img src="${i.replace("img/w/","img/w/t/")}" alt="${t}" loading="lazy"><figcaption><b>${t}</b><small>${d}</small></figcaption></figure>`).join("")}</div>
+<div class="panel prof-dl"><div><b>الملف التعريفي للشركة</b><small>نسخة PDF كاملة بدراسات الحالة والعملاء والضمان</small></div><div class="ctas"><a class="btn gold" href="assets/profile/AR_SMART_Company_Profile_AR.pdf" target="_blank" rel="noopener" download>تحميل النسخة العربية</a><a class="btn ghost" href="assets/profile/AR_SMART_Company_Profile_EN.pdf" target="_blank" rel="noopener" download>Download English PDF</a></div></div></section>`;
 const worksSec=()=>`<section class="sec" id="works"><div class="sec-h"><h2>أعمالنا</h2></div>${WORKS.length?`${chipRow([...new Set(WORKS.map(w=>w.k))],wfilt,"data-wk","نوع الشغل",v=>WK[v]||v)}<div id="worksBody">${worksGrid()}</div><div style="margin-top:14px">${SOCIAL}</div>`:`<div class="panel works-empty">${ico("photo")}<p>صور من مواقع ركّبنا فيها كاميرات وكوالين وسمارت هوم هتنزل هنا قريباً. لحد ما تنزل، اتفرج على فيديوهات التركيب والبرمجة من الشغل الحقيقي.</p>${SOCIAL}</div>`}</section>`;
 
 const SERVICES=[
@@ -899,12 +943,13 @@ function viewHome(){
   ${offersSec()}
   <section class="sec" id="services"><div class="sec-h"><h2>خدماتنا</h2></div>${svcCards()}</section>
   ${worksSec()}
+  ${projectsSec()}
   <section class="sec" id="categories"><div class="sec-h"><h2>المتجر</h2><a href="#all">كل المنتجات ←</a></div>${catTiles()}</section>
   <section class="sec"><div class="sec-h"><h2>الأكثر طلباً</h2></div>${grid(TOP.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean))}</section>
   <section class="sec" id="brandsec"><div class="sec-h"><h2>الماركات اللي بنتعامل معاها</h2><a href="#brands">كل الماركات ←</a></div>${brandGrid()}</section>
   <section class="sec" id="about"><div class="sec-h"><h2>مين إحنا</h2></div>
    <div class="panel about"><p><b>AR SMART</b> بإدارة <b>م. رجب مفتاح${EN?"":` <bdi dir="ltr" style="white-space:nowrap">(Eng. Ragab Moftah)</bdi>`}</b>، تيم متخصص في <b>الأنظمة الأمنية والذكية المتكاملة والتركيبات</b>. بنورّد ونركّب ونبرمج أنظمة الأمان والتحكم الذكي للفيلات والشقق الفاخرة في الكمبوندات، والشركات والمحلات.</p>
-   <ul class="ticks"><li>بنعاين المكان مجاناً ونقترح الحل المناسب لميزانيتك</li><li>بنركّب ونبرمج ونسلّمك النظام شغال على موبايلك</li><li>ضمان 24 شهر، وعقود صيانة دورية حسب الموقع بعد المعاينة</li><li>شريك Ruijie / Reyee معتمد في الشبكات</li></ul>
+   <ul class="ticks"><li>بنعاين المكان مجاناً ونقترح الحل المناسب لميزانيتك</li><li>بنركّب ونبرمج ونسلّمك النظام شغال على موبايلك</li><li>ضمان 24 شهر، وعقود صيانة دورية حسب الموقع بعد المعاينة</li><li>شريك Ruijie / Reyee معتمد في الشبكات</li><li>3 سنين في مشروعات الفنادق والضيافة في مكة المكرمة (سلسلة فنادق الأيام إيليت، فنادق زوار البيت، ميلينيوم الراجحي / النسيم)، وشغل مستمر في السوق المصري قبلها ومن بعد الرجوع</li></ul>
    <div class="areas"><b>مناطق التغطية</b><div>${["الشروق","التجمع الخامس","العبور","بدر","مدينتي","سوديك إيست","سوديك فيليت","الشيخ زايد","الرحاب","القطامية","المقطم","مدينة نصر","العاصمة الإدارية","المركز الطبي العالمي"].map(a=>`<span>${a}</span>`).join("")}</div></div></div></section>
   ${stepsSec()}
   <section class="sec"><a class="calc-card" href="#calc"><span class="ic">${ico("rec")}</span><span><b>حاسبة مساحة الهارد</b><small>اعرف محتاج هارد كام تيرا لعدد كاميراتك ومدة التسجيل اللي عايزها</small></span><span class="go">احسب ←</span></a></section>
@@ -912,9 +957,9 @@ function viewHome(){
   <section class="sec" id="contact"><div class="sec-h"><h2>اطلب معاينة مجانية</h2></div>
    <div class="book">${quickForm()}
    <div class="panel">
-    <div class="line"><div><div class="k">موبايل وواتساب 1</div><div class="v">01144772044</div></div><a class="btn wa" href="https://wa.me/201144772044" target="_blank" rel="noopener">واتساب</a></div>
-    <div class="line"><div><div class="k">موبايل وواتساب 2</div><div class="v">01061503410</div></div><a class="btn wa" href="https://wa.me/201061503410" target="_blank" rel="noopener">واتساب</a></div>
-    <div class="line"><div><div class="k">البريد الإلكتروني</div><div class="v">arsmart1482023@gmail.com</div></div></div>
+    <div class="line"><div><div class="k">موبايل وواتساب 1</div><div class="v"><bdi dir="ltr">+20 1144772044</bdi></div></div><a class="btn wa" href="https://wa.me/201144772044" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="line"><div><div class="k">موبايل وواتساب 2</div><div class="v"><bdi dir="ltr">+20 1061503410</bdi></div></div><a class="btn wa" href="https://wa.me/201061503410" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="line"><div><div class="k">البريد الإلكتروني</div><div class="v">arsmart1482023@gmail.com</div></div></div><div class="line"><div><div class="k">البريد الإلكتروني 2</div><div class="v">smarthomegypt148@gmail.com</div></div></div>
     <div class="line"><a class="btn ghost" href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a></div>
    </div></div></section>`;
 }
@@ -1124,9 +1169,9 @@ function viewBook(){
       <button class="btn wa full" type="submit">ابعت الطلب على الواتساب</button>
     </form>
     <div class="panel">
-      <div class="line"><div><div class="k">موبايل وواتساب 1</div><div class="v">01144772044</div></div><a class="btn wa" href="https://wa.me/201144772044" target="_blank" rel="noopener">واتساب</a></div>
-      <div class="line"><div><div class="k">موبايل وواتساب 2</div><div class="v">01061503410</div></div><a class="btn wa" href="https://wa.me/201061503410" target="_blank" rel="noopener">واتساب</a></div>
-      <div class="line"><div><div class="k">البريد الإلكتروني</div><div class="v">arsmart1482023@gmail.com</div></div></div>
+      <div class="line"><div><div class="k">موبايل وواتساب 1</div><div class="v"><bdi dir="ltr">+20 1144772044</bdi></div></div><a class="btn wa" href="https://wa.me/201144772044" target="_blank" rel="noopener">واتساب</a></div>
+      <div class="line"><div><div class="k">موبايل وواتساب 2</div><div class="v"><bdi dir="ltr">+20 1061503410</bdi></div></div><a class="btn wa" href="https://wa.me/201061503410" target="_blank" rel="noopener">واتساب</a></div>
+      <div class="line"><div><div class="k">البريد الإلكتروني</div><div class="v">arsmart1482023@gmail.com</div></div></div><div class="line"><div><div class="k">البريد الإلكتروني 2</div><div class="v">smarthomegypt148@gmail.com</div></div></div>
       <div class="line"><a class="btn ghost" href="https://share.google/cCLQxVIHdO62sIqYx" target="_blank" rel="noopener">موقعنا على جوجل ماب</a></div>
     </div>
   </div></section>`;
@@ -1168,7 +1213,7 @@ function route(){
   $("catnav").innerHTML=[["#home","الرئيسية"],...(OFFERS.length?[["#offers-all","🔥 العروض"]]:[]),...CATS.filter(c=>c.id!=="lockacc").flatMap(c=>c.id==="locks"?[["#c-locks",c.short],...(PRODUCTS.some(x=>x.t==="glass"&&LIVE(x))?[["#c-locks/glass","سمارت لوك سيكوريت"]]:[]),["#c-lockacc","إكسسوارات سمارت لوك"]]:[["#c-"+c.id,c.short]])].map(([u,t])=>`<a href="${u}"${(h===u||(u==="#home"&&!location.hash))?' aria-current="page"':""}>${t}</a>`).join("");
   const cur=$("catnav").querySelector("[aria-current]");cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
   setMenu(false);
-  const anchor=["#offers","#categories","#services","#works","#about","#contact","#brandsec","#faq","#process"].includes(h)?$(h.slice(1)):null;
+  const anchor=["#offers","#categories","#services","#works","#projects","#about","#contact","#brandsec","#faq","#process"].includes(h)?$(h.slice(1)):null;
   clearInterval(window.__anc);
   if(anchor){anchor.scrollIntoView();let n=0;const stop=()=>{clearInterval(window.__anc);["wheel","touchstart","keydown"].forEach(ev=>removeEventListener(ev,stop))};["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,stop,{passive:true}));window.__anc=setInterval(()=>{const r=anchor.getBoundingClientRect().top;if(Math.abs(r-110)>40)anchor.scrollIntoView();if(++n>20)stop()},120)} else window.scrollTo(0,0);
   bindBook();bindQuick();bindCalc();refreshCards();if(h==="#search"){const q=$("q");if(q){q.focus();const v=q.value;q.value="";q.value=v}}
