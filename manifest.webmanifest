@@ -1,0 +1,26 @@
+{
+ "name": "AR SMART | AR SAFE",
+ "short_name": "AR SMART",
+ "description": "كاميرات مراقبة، كوالين ذكية، سمارت هوم، إنتركم وأكسيس كنترول — توريد وتركيب وضمان 24 شهر",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?src=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#111111",
+ "theme_color": "#111111",
+ "icons": [
+  {
+   "src": "img/logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
