@@ -92,3 +92,12 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - New first offer "mk": Makayuron face + palm-vein lock, 13,999 supply+install (owner confirmed 13,999), banner img/off/web-mk.jpg (built from his product photo, Cairo font).
 - Panda offer now 12,999 supply+install; price on web-panda.jpg re-drawn (v=5).
 - Makayuron lock added to the store (mk-face-palm, t face, 13,999 SUPPLY, owner price as-is, no 10%: Makayuron excluded in DISC_ON like SIB/EZVIZ). Brand chip "Makayuron" added to BRANDS.
+
+## Price lists 28-12-2026 (20 PDFs: SIB locks/access, EZVIZ, Bosch, Levana, Lezn, React SONOFF/Tuya/eWeLink) — updated 02-01-2027
+- Pricing kept: SIB/EZVIZ exact; Levana/Lezn/Bosch/SONOFF/Tuya/eWeLink = list x1.15 rounded up (10% lock discount still applied on display, not SIB/EZVIZ/Makayuron).
+- Sold-out marks: SIB/Levana/Lezn/Bosch use a checkmark stamp image; React lists (SONOFF/Tuya) print a SOLD OUT stamp instead of the price. Sold-out = p:0.
+- React lists: codes changed for some SONOFF models (T5, SNZB-03P/05P/06P, T6 now CW white/CB black) — existing ids kept, c updated. T6 white = son-1501..1503, black = son-3140/3139/3138.
+- 132 new items ("new":1): SONOFF DIY/cams/sensors/plugs/Fusion (son-*), eWeLink (ew-*, new brand chip), Tuya QS modules, glass switches, sensors, valves, F12 panel (tuya-*), Levana 3089/3108/3088/3086/3109/3092, SIB 3199/3200/3201/3216/2857/1610/2405/2445/2425.
+- New TYPES: hcam, valve, breaker, led. Images cropped from the PDFs (hidden images skipped by comparing with the rendered page).
+- Exact duplicates hidden: zoom-2008, zoom-2009 (same code as sib-2008/2009). Look-alike names made distinct (zoom-20, remotes, sib-2655 anti-copy, UPS 3068/3069/3070, lezn-2383 face).
+- Skipped on purpose: Levana 3193 USB reader and 3107 exit card switch (same look/price as existing lezn-2517 / lezn-2489); Lezn S6 2633/2634 and other sold-out new rows.
