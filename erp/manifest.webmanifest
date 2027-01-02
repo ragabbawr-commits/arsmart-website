@@ -1,7 +1,7 @@
 {
  "id": "/erp/",
- "name": "AR SMART — نظام التوريد والتركيب",
- "short_name": "AR SMART",
+ "name": "برنامج AR SMART — الفواتير والمخزن",
+ "short_name": "برنامج AR",
  "description": "برنامج AR SMART للفواتير وعروض الأسعار والمخزن",
  "lang": "ar",
  "dir": "rtl",
