@@ -522,7 +522,7 @@ footer .areas{line-height:1.9}
   </div>
 </div>
 
-<script src="catalog.js?v=44"></script>
+<script src="catalog.js?v=45"></script>
 <script>
 (function(){const b=document.getElementById("langBtn");if(b&&window.EN){b.textContent="عربي";b.setAttribute("aria-label","اللغة العربية");b.setAttribute("lang","ar");const n=document.getElementById("lbN"),p=document.getElementById("lbP");if(n&&p){n.textContent="›";p.textContent="‹"}}})();
 const WA="201144772044";
@@ -638,12 +638,14 @@ const PRODUCTS=[
  {"id": "anker-4ac", "img": "img/p/anker-4ac.jpg?v=1", "imgs": ["img/p/anker-4ac-1.jpg?v=1"], "cat": "strip", "t": "pstrip", "b": "Anker", "n": "مشترك كهرباء Anker بـ 4 مقابس أوروبي وحماية من اندفاع التيار", "m": "A9143L21", "s": ["4 مقابس أوروبي (شوكو)", "حماية من اندفاع التيار", "زرار تشغيل وإطفاء بلمبة بيان", "فيشة أوروبي بزاوية", "ينفع يتعلق على الحيطة"], "p": 675}
 ];
 PRODUCTS.push(...(window.CATALOG||[]));
-/* ===== خصم الكوالين الذكية بس: غيّر الرقم (0 = مفيش خصم) ===== */
-const DISC=10;
-const dp=v=>v<200?Math.round(v*(100-DISC)/100):Math.round(v*(100-DISC)/100/5)*5;
-const DISC_ON=x=>x.cat==="lock"&&x.t!=="elock"&&x.b!=="SIB"&&x.b!=="EZVIZ"&&x.b!=="Makayuron";
-if(DISC)PRODUCTS.forEach(x=>{if(x.p&&!x.p0&&DISC_ON(x)){x.p0=x.p;x.p=dp(x.p)}});
-const DP=x=>x.p0?Math.round(100-100*x.p/x.p0):0;
+/* ===== الخصم: DISC=0 يلغي الخصم كله؛ النسب في DISC_RATE ===== */
+/* الأسعار الأساسية = سعر ليستة المورد؛ الخصم (مالك الموقع 02-01-2027): كوالين 10% (مش SIB/EZVIZ/Makayuron)، سمارت هوم 15%، أكسيس كنترول وإكسسوارات الكوالين 10% */
+const DISC=1;
+const DISC_RATE=x=>x.id==="tuya-t6e"?0:x.cat==="home"?15:(x.cat==="lock"&&x.t!=="elock"&&x.b!=="SIB"&&x.b!=="EZVIZ"&&x.b!=="Makayuron")?10:(x.cat==="access"||x.cat==="lockacc")?10:0;
+const dp=(v,r)=>v<200?Math.round(v*(100-r)/100):Math.round(v*(100-r)/100/5)*5;
+const DISC_ON=x=>DISC_RATE(x)>0;
+if(DISC)PRODUCTS.forEach(x=>{if(x.p&&!x.p0&&DISC_ON(x)){x.p0=x.p;x.p=dp(x.p,DISC_RATE(x))}});
+const DP=x=>x.p0?(DISC_RATE(x)||Math.round(100-100*x.p/x.p0)):0;
 const was=(p,cls)=>p.p0?`<s class="${cls||"was"}">${fmt(p.p0)}</s>`:"";
 const TYPES=window.TYPES||{};
 Object.assign(TYPES,{pstrip:"مشتركات بمخارج USB",ptower:"أبراج كهرباء بشاشة",charger:"شواحن سريعة",pbank:"باور بانك"});

@@ -101,3 +101,8 @@ Set to `p:0` (hidden). When the owner says they're back: restore the price (cata
 - New TYPES: hcam, valve, breaker, led. Images cropped from the PDFs (hidden images skipped by comparing with the rendered page).
 - Exact duplicates hidden: zoom-2008, zoom-2009 (same code as sib-2008/2009). Look-alike names made distinct (zoom-20, remotes, sib-2655 anti-copy, UPS 3068/3069/3070, lezn-2383 face).
 - Skipped on purpose: Levana 3193 USB reader and 3107 exit card switch (same look/price as existing lezn-2517 / lezn-2489); Lezn S6 2633/2634 and other sold-out new rows.
+
+## New pricing rule (owner, 02-01-2027) — replaces the +15% markup
+- Catalog base price `p` = the supplier list price EXACTLY (Levana, Lezn, Bosch, DNAKE, SONOFF, Tuya, eWeLink, NAVO, SIB, EZVIZ, Makayuron...). No more +15%.
+- Display discount (index.html `DISC_RATE`, build_pages.py `disc_rate`): smart home (cat home) 15%; smart locks 10% except SIB/EZVIZ/Makayuron (no discount); access control + lock accessories 10%. Sound, PBX, CCTV, retail power items: no discount. tuya-t6e keeps its own offer price.
+- 44 older items not in the 28-12 lists (tuya-28xx WH…, 102ZL, 101ZE, lezn-2624/1865, son-cc2531/1052, DNAKE) had their list price estimated from the old price / 1.15 — confirm with the owner when their lists arrive.

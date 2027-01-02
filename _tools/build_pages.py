@@ -166,6 +166,12 @@ def cta(msg, up):
 STEPS = ["تواصل معانا واتساب أو من الموقع", "معاينة مجانية في المكان", "عرض سعر مكتوب بالموديلات والضمان", "توريد وتركيب وبرمجة", "تسليم وتدريب على الموبايل", "ضمان 24 شهر وصيانة"]
 steps_html = '<ol class="steps">' + "".join(f"<li>{s}</li>" for s in STEPS) + "</ol>"
 faq_html = lambda qs: "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in qs)
+def disc_rate(p):
+    if p["id"] != "tuya-t6e" and p.get("cat") == "home": return 15
+    if p.get("cat") in ("access", "lockacc"): return 10
+    if p.get("cat") == "lock" and p.get("t") != "elock" and p.get("b") not in ("SIB", "EZVIZ", "Makayuron"): return 10
+    return round(100 - 100 * p["p"] / p["p0"])
+
 faq_ld = lambda qs: {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}
 BIZ = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": SITE + "/#business", "name": "AR SMART - Eng. Ragab Moftah", "alternateName": ["AR&SMART", "ار سمارت", "م. رجب مفتاح"], "url": SITE + "/", "telephone": ["+201144772044", "+201061503410"], "image": SITE + "/img/og-cover.jpg?v=2", "address": {"@type": "PostalAddress", "addressLocality": "El Shorouk City", "addressRegion": "Cairo", "addressCountry": "EG"}}
 
@@ -232,7 +238,7 @@ for p in P:
     rows = [("الماركة", e(p["b"])), ("الموديل", f'<span class="mono">{e(p["m"])}</span>')] + ([("الكود", f'<span class="mono">{e(p["c"])}</span>')] if p.get("c") else []) + ([("النوع", e(p["type"]))] if p.get("type") else []) + ([("التردد", e(p["freq"]))] if p.get("freq") else []) + [(e(k), e(v)) for k, v in (p.get("h") or [])]
     feats = "".join(f"<li>{e(x)}</li>" for x in (p.get("s") or []))
     det = "".join(f"<li>{e(x)}</li>" for x in (p.get("d") or []))
-    price = '<div class="price" style="font-size:1.3rem;color:#7fd1ff">قريباً</div>' if p.get("soon") else f'<div class="price">' + (f'<span style="display:inline-block;font-size:.8rem;background:#e0482f;color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle">خصم {round(100-100*p["p"]/p["p0"])}%</span> <s style="color:#9a9a9a;font-weight:400;font-size:.6em">{fmt(p["p0"])}</s> ' if p.get("p0") else "") + f'{fmt(p["p"])} <small>ج.م</small></div>' if p.get("p") else '<div class="price oos" style="font-size:1.3rem">نفذ المخزون حالياً</div>'
+    price = '<div class="price" style="font-size:1.3rem;color:#7fd1ff">قريباً</div>' if p.get("soon") else f'<div class="price">' + (f'<span style="display:inline-block;font-size:.8rem;background:#e0482f;color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle">خصم {disc_rate(p)}%</span> <s style="color:#9a9a9a;font-weight:400;font-size:.6em">{fmt(p["p0"])}</s> ' if p.get("p0") else "") + f'{fmt(p["p"])} <small>ج.م</small></div>' if p.get("p") else '<div class="price oos" style="font-size:1.3rem">نفذ المخزون حالياً</div>'
     msg = f"السلام عليكم، عايز أطلب:\n{p['n']}\n{p['b']} {p['m']}" + (f"\nكود: {p['c']}" if p.get("c") else "") + (f"\nالسعر: {fmt(p['p'])} ج.م" if p.get("p") else "")
     inst = f"السلام عليكم، عايز أطلب توريد وتركيب:\n{p['n']}\n{p['b']} {p['m']}" + (f"\nكود: {p['c']}" if p.get("c") else "")
     ask = f"السلام عليكم، المنتج ده هيتوفر إمتى؟\n{p['n']}\n{p['b']} {p['m']}" + (f"\nكود: {p['c']}" if p.get("c") else "")
